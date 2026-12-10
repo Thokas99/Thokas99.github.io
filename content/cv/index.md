@@ -1,6 +1,9 @@
 ---
 title: "Curriculum Vitae"
 description: "Experience, education and skills."
+showHero: true
+heroStyle: "background"
+imagePosition: "100% 50%"
 ---
 
 Computational biologist with a background in computational oncology, single-cell

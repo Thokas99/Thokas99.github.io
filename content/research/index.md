@@ -2,9 +2,8 @@
 title: "Research"
 description: "How cancer cells change state, and the methods needed to see it in high-dimensional data."
 showHero: true
-heroStyle: "big"
+heroStyle: "background"
 imagePosition: "70% 50%"
-alt: "Manifold artwork: cell-state trajectories converging"
 ---
 
 I study how cancer cells change state, interact with their microenvironment and

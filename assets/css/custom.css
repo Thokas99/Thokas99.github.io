@@ -6,17 +6,22 @@
   height: 2rem;
 }
 
-/* Page banners (Manifold, Topology): natural aspect on wide screens,
-   a fixed-height crop on phones; each page sets the crop with imagePosition. */
-@media (max-width: 640px) {
-  .single_hero_round {
-    height: 6rem;
-    object-fit: cover;
-  }
+/* Section backdrops (Manifold, Topology, Nexus banner): the theme's background hero is
+   800px tall, which would blow up these 1672x313 banners. Keep it close to their
+   own proportions; each page picks its crop with imagePosition. */
+#hero-background {
+  height: clamp(14rem, 24vw, 26rem);
 }
 
 /* Feature-card icon tiles: the theme asks for primary-950 in dark mode, a shade
    the palette does not have, so the light tint showed instead. */
 .dark article.group > span.inline-flex {
   background-color: rgb(var(--color-primary-900));
+}
+
+/* Links inside feature-card text (e.g. veryMADpy) lose prose styling; underline them
+   so they read as links. The card's own "View on GitHub" link has classes and is unaffected. */
+article.group a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
