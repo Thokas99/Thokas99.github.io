@@ -11,7 +11,7 @@ analysis, transcriptomics, statistics and machine learning.
 ## Experience
 
 {{< timeline >}}
-{{< timelineItem icon="code" badge="2025–26" header="Bioinformatician, Functional Oncology" subheader="Casa Sollievo della Sofferenza IRCCS" md="true" >}}
+{{< timelineItem icon="code" badge="2025–⁠26" header="Bioinformatician, Functional Oncology" subheader="Casa Sollievo della Sofferenza IRCCS" md="true" >}}
 - Analysed lung adenocarcinoma scRNA-seq data to study tumour plasticity and
   state transitions, using trajectory inference and RNA velocity.
 - Integrated miRNA-seq, bulk RNA-seq, DNA methylation, immune deconvolution and
@@ -27,7 +27,7 @@ High-throughput TaqMan RT-PCR genotyping of engineered mouse models.
 ## Research
 
 {{< timeline >}}
-{{< timelineItem icon="pencil" badge="2024–25" header="MSc thesis, Computational Oncology" subheader="University of Trento" md="true" >}}
+{{< timelineItem icon="pencil" badge="2024–⁠25" header="MSc thesis, Computational Oncology" subheader="University of Trento" md="true" >}}
 - Built a reference atlas of neutrophil subtypes from methylation and RNA-seq data.
 - Linked tumour-associated neutrophil signatures to prognosis and genomic
   instability across cancer types, using immune deconvolution.

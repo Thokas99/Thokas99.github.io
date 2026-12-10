@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1920" height="1080" fill="#0B0E13"/>
+<g stroke="#394A55" stroke-width="1.5" opacity=".65">
+<path d="M910 800L1050 760"/>
+<path d="M1050 760L1160 820"/>
+<path d="M1050 760L1230 690"/>
+<path d="M1160 820L1230 690"/>
+<path d="M1160 820L1480 905"/>
+<path d="M1230 690L1360 725"/>
+<path d="M1230 690L1420 550"/>
+<path d="M1360 725L1420 550"/>
+<path d="M1360 725L1550 630"/>
+<path d="M1360 725L1480 905"/>
+<path d="M1420 550L1550 630"/>
+<path d="M1420 550L1610 410"/>
+<path d="M1550 630L1610 410"/>
+<path d="M1550 630L1740 500"/>
+<path d="M1550 630L1740 795"/>
+<path d="M1610 410L1740 500"/>
+<path d="M1610 410L1800 250"/>
+<path d="M1740 500L1800 250"/>
+<path d="M1740 500L1920 360"/>
+<path d="M1740 500L1740 795"/>
+<path d="M1800 250L1920 360"/>
+<path d="M1800 250L1910 100"/>
+<path d="M1920 360L1880 690"/>
+<path d="M1740 795L1880 690"/>
+<path d="M1740 795L1480 905"/>
+<path d="M1880 690L1480 905"/>
+</g>
+<circle cx="910" cy="800" r="4" fill="#394A55"/>
+<circle cx="1050" cy="760" r="6" fill="#7B8690"/>
+<circle cx="1160" cy="820" r="5" fill="#365A79"/>
+<circle cx="1230" cy="690" r="8" fill="#579CB5"/>
+<circle cx="1360" cy="725" r="4" fill="#394A55"/>
+<circle cx="1420" cy="550" r="9" fill="#A8C6D7"/>
+<circle cx="1550" cy="630" r="6" fill="#2D7D55"/>
+<circle cx="1610" cy="410" r="7" fill="#365A79"/>
+<circle cx="1740" cy="500" r="5" fill="#7B8690"/>
+<circle cx="1800" cy="250" r="8" fill="#579CB5"/>
+<circle cx="1920" cy="360" r="5" fill="#394A55"/>
+<circle cx="1740" cy="795" r="6" fill="#B6867E"/>
+<circle cx="1880" cy="690" r="5" fill="#394A55"/>
+<circle cx="1480" cy="905" r="5" fill="#9B3339"/>
+<circle cx="1910" cy="100" r="4" fill="#394A55"/>
+</svg>

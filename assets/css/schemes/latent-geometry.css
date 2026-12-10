@@ -1,0 +1,52 @@
+/* Latent Geometry: colours from the MrVI single-cell analysis.
+   Slate and blue carry the UI; the biological accents (--lg-*) are for artwork and rare highlights. */
+:root {
+  /* Brand palette, reusable in custom CSS */
+  --lg-ink: #0B0E13;        /* deepest background, artwork ground */
+  --lg-charcoal: #141A21;   /* dark-mode page */
+  --lg-paper: #F2F4F7;      /* light-mode page, text on dark */
+  --lg-slate: #394A55;      /* HSC */
+  --lg-grey: #7B8690;       /* MPP */
+  --lg-blue: #365A79;       /* B cell */
+  --lg-teal: #579CB5;       /* T cell */
+  --lg-ice: #A8C6D7;        /* CLP */
+  --lg-green: #2D7D55;      /* monocyte */
+  --lg-red: #9B3339;        /* erythroid */
+  --lg-rose: #B6867E;       /* progenitor */
+  --lg-gold: #DDB77E;       /* myeloid */
+
+  /* Blowfish scales (RGB triplets). Neutral: slate-tinted greys, 800 = charcoal, 900 = ink */
+  --color-neutral: 242, 244, 247;
+  --color-neutral-50: 248, 249, 251;
+  --color-neutral-100: 234, 237, 241;
+  --color-neutral-200: 213, 218, 224;
+  --color-neutral-300: 184, 191, 199;
+  --color-neutral-400: 123, 134, 144;
+  --color-neutral-500: 95, 106, 116;
+  --color-neutral-600: 72, 84, 94;
+  --color-neutral-700: 57, 74, 85;
+  --color-neutral-800: 20, 26, 33;
+  --color-neutral-900: 11, 14, 19;
+  /* Primary: B-cell blue (600) to T-cell teal (400) and CLP ice (200) */
+  --color-primary-50: 238, 244, 248;
+  --color-primary-100: 220, 233, 241;
+  --color-primary-200: 168, 198, 215;
+  --color-primary-300: 128, 180, 204;
+  --color-primary-400: 87, 156, 181;
+  --color-primary-500: 62, 112, 142;
+  --color-primary-600: 54, 90, 121;
+  --color-primary-700: 44, 73, 98;
+  --color-primary-800: 34, 57, 77;
+  --color-primary-900: 24, 40, 55;
+  /* Secondary: slate */
+  --color-secondary-50: 244, 246, 247;
+  --color-secondary-100: 226, 231, 234;
+  --color-secondary-200: 196, 205, 211;
+  --color-secondary-300: 156, 170, 179;
+  --color-secondary-400: 123, 134, 144;
+  --color-secondary-500: 88, 104, 115;
+  --color-secondary-600: 57, 74, 85;
+  --color-secondary-700: 46, 60, 69;
+  --color-secondary-800: 36, 47, 54;
+  --color-secondary-900: 25, 33, 38;
+}

@@ -1,6 +1,10 @@
 ---
 title: "Software"
 description: "Open-source tools and workflows for biological data analysis."
+showHero: true
+heroStyle: "big"
+imagePosition: "100% 50%"
+alt: "Topology artwork: a sparse network graph"
 ---
 
 Open-source tools and workflows I wrote for my own analyses, in R, Python and
