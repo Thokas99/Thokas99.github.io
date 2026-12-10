@@ -20,8 +20,7 @@ hugo server
 - `content/` – pages (Markdown)
 - `config/_default/` – site, theme, author and menu settings
 - `assets/css/schemes/latent-geometry.css` – Latent Geometry colours (`--lg-*` brand palette)
-- `assets/css/custom.css` – homepage hero, banner cropping, logo size
-- `layouts/partials/home/custom.html` – homepage with the Nexus header
+- `assets/css/custom.css` – banner cropping, logo size, dark icon tiles
 - `content/research/`, `content/software/` – pages with their banner artwork
 - `static/` – Origin favicons and web manifest
 - `assets/latent-geometry/` – original identity assets and brief

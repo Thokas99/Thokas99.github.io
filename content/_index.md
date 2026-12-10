@@ -1,18 +1,24 @@
 ---
 title: "Thomas Sirchi"
+heroCaption: "Computational biologist"
+heroLead: "I use high-dimensional molecular data to study how tumour cells change state, interact with their microenvironment and respond to treatment."
+heroImage: "img/nexus-hero.svg"
+heroButtons:
+  - label: "Research"
+    url: "/research/"
+  - label: "Software"
+    url: "/software/"
+    style: "outline"
+  - label: "CV"
+    url: "/cv/"
+    style: "outline"
 description: "Computational biologist working on cancer genomics, single-cell and multi-omics data."
 ---
-
-I'm a computational biologist working in cancer genomics. I use high-dimensional
-molecular data to study how tumour cells change state, interact with their
-microenvironment and respond to treatment.
 
 My work combines transcriptomics, single-cell biology, multi-omics integration,
 statistics and machine learning, mostly in lung cancer and haematological
 malignancies. I care about analyses that are reproducible and lead to results a
 biologist can act on.
-
-## Research focus
 
 {{< feature-grid columns="3" >}}
 {{< feature icon="globe" title="Cancer ecosystems" headingLevel="h3" >}}
@@ -28,11 +34,6 @@ reproducible workflows.
 {{< /feature >}}
 {{< /feature-grid >}}
 
-Right now I'm focused on tumour heterogeneity, cell-state plasticity and
-metastatic progression.
-
-<div class="flex flex-wrap gap-3 not-prose">
-{{< button href="/research/" >}}Research{{< /button >}}
-{{< button href="/software/" >}}Software{{< /button >}}
-{{< button href="/cv/" >}}CV{{< /button >}}
-</div>
+{{< alert icon="lightbulb" >}}
+**Current focus:** tumour heterogeneity, cell-state plasticity and metastatic progression.
+{{< /alert >}}
