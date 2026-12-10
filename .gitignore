@@ -2,6 +2,6 @@
 .gitnexus/
 AGENTS.md
 CLAUDE.md
-.bundle/
-_site/
-vendor/
+public/
+resources/_gen/
+.hugo_build.lock

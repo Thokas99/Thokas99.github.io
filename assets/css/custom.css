@@ -1,0 +1,4 @@
+/* The profile homepage centres everything; keep long body text left-aligned for readability. */
+#main-content > article.text-center > section.prose {
+  text-align: start;
+}
