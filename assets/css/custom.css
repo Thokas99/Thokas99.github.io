@@ -191,15 +191,15 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(40% 40% at 20% 25%, rgb(54 90 121 / 0.35), transparent 70%),
-    radial-gradient(35% 35% at 80% 30%, rgb(87 156 181 / 0.22), transparent 70%),
-    radial-gradient(45% 45% at 55% 85%, rgb(57 74 85 / 0.45), transparent 70%);
+    radial-gradient(40% 40% at 20% 25%, rgb(54 90 121 / 0.55), transparent 70%),
+    radial-gradient(35% 35% at 80% 30%, rgb(87 156 181 / 0.3), transparent 70%),
+    radial-gradient(45% 45% at 55% 85%, rgb(57 74 85 / 0.55), transparent 70%);
   animation: lg-drift 12s ease-in-out infinite alternate;
 }
 html:not(.dark) body::before { opacity: 0.55; }
 @keyframes lg-drift {
-  from { transform: translate3d(-3%, -2%, 0) scale(1); }
-  to   { transform: translate3d(3%, 3%, 0) scale(1.08); }
+  from { transform: translate3d(-8%, -6%, 0) scale(1); }
+  to   { transform: translate3d(8%, 7%, 0) scale(1.15); }
 }
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
@@ -237,7 +237,7 @@ html.cursor-glow body::after {
   z-index: -1;
   pointer-events: none;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(87 156 181 / 0.22), transparent);
+  background: radial-gradient(closest-side, rgb(87 156 181 / 0.22), transparent 70%), radial-gradient(closest-side, transparent 18%, rgb(168 198 215 / 0.2) 19%, transparent 21%);
   transform: translate3d(calc(var(--mx, 50vw) - 18rem), calc(var(--my, 40vh) - 18rem), 0);
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
