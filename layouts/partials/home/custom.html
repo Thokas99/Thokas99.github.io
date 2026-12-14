@@ -1,0 +1,51 @@
+{{/* Research map: the thesis beside the Nexus network, whose three labelled nodes are the research areas. */}}
+{{ $areas := .Params.areas }}
+<section class="home-map">
+  <div class="home-map__text">
+    <h1 class="home-map__title">{{ .Title }}</h1>
+    <p class="home-map__lead">{{ .Params.lead }}</p>
+    <div class="home-map__actions">
+      <a class="btn-primary" href="{{ "research/" | relLangURL }}">Read the research</a>
+      <a class="btn-quiet" href="{{ "software/" | relLangURL }}">Software</a>
+      <a class="btn-quiet" href="{{ "cv/" | relLangURL }}">CV</a>
+    </div>
+  </div>
+  <figure class="home-map__figure">
+    <svg viewBox="0 0 640 520" role="img" aria-label="Network of three research areas: cancer ecosystems, single-cell and spatial omics, and methods">
+      <g class="net-edges">
+        <path d="M70 430L170 360L260 410L330 300L440 330L520 210L590 90"/>
+        <path d="M170 360L240 240L330 300"/>
+        <path d="M240 240L330 130L440 160L520 210"/>
+        <path d="M440 160L440 330L560 400"/>
+        <path d="M330 130L330 300"/>
+        <path d="M260 410L440 330"/>
+      </g>
+      <g class="net-nodes">
+        <circle cx="70" cy="430" r="5" class="n-slate"/><circle cx="260" cy="410" r="6" class="n-blue"/>
+        <circle cx="440" cy="330" r="6" class="n-grey"/><circle cx="560" cy="400" r="5" class="n-slate"/>
+        <circle cx="440" cy="160" r="6" class="n-blue"/><circle cx="590" cy="90" r="6" class="n-grey"/>
+        <circle cx="170" cy="360" r="5" class="n-slate"/>
+      </g>
+      {{ range $i, $a := $areas }}
+        {{ $pos := index (slice (slice 240 240 "n-teal") (slice 330 130 "n-ice") (slice 520 210 "n-green")) $i }}
+        <a href="{{ $a.url | relLangURL }}" class="net-link">
+          <circle cx="{{ index $pos 0 }}" cy="{{ index $pos 1 }}" r="11" class="{{ index $pos 2 }}"/>
+          <text x="{{ index $pos 0 }}" y="{{ sub (index $pos 1) 22 }}" text-anchor="middle">{{ $a.title }}</text>
+        </a>
+      {{ end }}
+    </svg>
+  </figure>
+</section>
+
+<section class="home-areas">
+  <div class="home-areas__intro">{{ .Content }}</div>
+  <ol class="home-areas__list">
+    {{ range $a := $areas }}
+      <li>
+        <h2><a href="{{ $a.url | relLangURL }}">{{ $a.title }}</a></h2>
+        <p>{{ $a.text }}</p>
+      </li>
+    {{ end }}
+  </ol>
+  <p class="home-areas__focus">{{ .Params.focus }}</p>
+</section>

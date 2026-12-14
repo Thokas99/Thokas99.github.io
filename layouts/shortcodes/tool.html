@@ -1,0 +1,7 @@
+{{ $name := .Get "name" }}
+<li class="tool-row">
+  <h3 class="tool-row__name">{{ $name }}</h3>
+  <div class="tool-row__desc">{{ .Inner | markdownify }}</div>
+  <ul class="tool-row__tags">{{ range (split (.Get "tags") ",") }}<li>{{ trim . " " }}</li>{{ end }}</ul>
+  <a class="tool-row__link" href="{{ .Get "url" }}" aria-label="{{ .Get "label" }}: {{ $name }}">{{ .Get "label" }}</a>
+</li>

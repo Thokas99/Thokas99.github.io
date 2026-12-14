@@ -48,3 +48,143 @@ article.group a:not([class]) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* ---- Research map redesign ---- */
+
+/* Home: thesis beside the network; one column below 900px. */
+.home-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: center;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+}
+.home-map__title {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.home-map__lead {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  color: rgb(var(--color-neutral-500));
+}
+.dark .home-map__lead { color: rgb(var(--color-neutral-300)); }
+.home-map__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+.btn-primary, .btn-quiet {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn-primary { background: rgb(var(--color-primary-600)); color: rgb(var(--color-neutral-50)); }
+.btn-primary:hover { background: rgb(var(--color-primary-500)); }
+.btn-quiet { border: 1px solid rgb(var(--color-neutral-300)); color: inherit; }
+.btn-quiet:hover { border-color: rgb(var(--color-primary-500)); color: rgb(var(--color-primary-600)); }
+.dark .btn-quiet { border-color: rgb(var(--color-neutral-700)); }
+.dark .btn-quiet:hover { color: rgb(var(--color-primary-400)); }
+.btn-primary:focus-visible, .btn-quiet:focus-visible, .net-link:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-500));
+  outline-offset: 3px;
+}
+
+/* The network: palette tokens only; nodes are cell-type colours from the MrVI analysis. */
+.home-map__figure { margin: 0; }
+.home-map__figure svg { width: 100%; height: auto; overflow: visible; }
+.net-edges path { fill: none; stroke: rgb(var(--color-neutral-400)); stroke-width: 1.5; opacity: 0.55; }
+.n-slate { fill: #394A55; } .n-blue { fill: #365A79; } .n-grey { fill: #7B8690; }
+.n-teal { fill: #579CB5; } .n-ice { fill: #A8C6D7; } .n-green { fill: #2D7D55; }
+.net-link { cursor: pointer; }
+.net-link circle { transition: transform 0.2s; transform-box: fill-box; transform-origin: center; }
+.net-link:hover circle, .net-link:focus-visible circle { transform: scale(1.5); }
+.net-link text { font-size: 17px; font-weight: 600; fill: rgb(var(--color-neutral-700)); }
+.dark .net-link text { fill: rgb(var(--color-neutral-200)); }
+
+.home-areas { max-width: 72rem; margin: 0 auto; padding-bottom: 4rem; }
+.home-areas__intro { max-width: 44rem; font-size: 1.125rem; line-height: 1.7; }
+.home-areas__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: area;
+}
+.home-areas__list li {
+  counter-increment: area;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(var(--color-neutral-300));
+}
+.dark .home-areas__list li { border-top-color: rgb(var(--color-neutral-700)); }
+.home-areas__list li::before {
+  content: counter(area, decimal-leading-zero);
+  font-size: 0.875rem;
+  color: rgb(var(--color-neutral-400));
+}
+.home-areas__list h2 { margin: 0.25rem 0 0.5rem; font-size: 1.25rem; font-weight: 700; }
+.home-areas__list h2 a { text-decoration: none; }
+.home-areas__list h2 a:hover { color: rgb(var(--color-primary-500)); }
+.home-areas__list p { margin: 0; color: rgb(var(--color-neutral-500)); }
+.dark .home-areas__list p { color: rgb(var(--color-neutral-300)); }
+.home-areas__focus { margin-top: 2.5rem; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .home-map { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 1.5rem; }
+  .home-areas__list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Software index: one row per tool, no card boxes. */
+.tool-index { margin: 1rem 0 3rem; padding: 0; list-style: none; }
+.tool-row {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto;
+  grid-template-areas: "name desc link" "name tags link";
+  column-gap: 2rem;
+  row-gap: 0.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgb(var(--color-neutral-300));
+}
+.dark .tool-row { border-top-color: rgb(var(--color-neutral-700)); }
+.tool-row:last-child { border-bottom: 1px solid rgb(var(--color-neutral-300)); }
+.dark .tool-row:last-child { border-bottom-color: rgb(var(--color-neutral-700)); }
+.tool-row__name { grid-area: name; margin: 0; font-size: 1.125rem; font-weight: 700; overflow-wrap: anywhere; }
+.tool-row__desc { grid-area: desc; margin: 0; }
+.tool-row__desc p { margin: 0; }
+.tool-row__tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.tool-row__tags li {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid rgb(var(--color-neutral-300));
+  border-radius: 9999px;
+  font-size: 0.875rem;
+}
+.dark .tool-row__tags li { border-color: rgb(var(--color-neutral-700)); }
+.tool-row__link { grid-area: link; align-self: start; font-weight: 600; white-space: nowrap; color: rgb(var(--color-primary-600)); }
+.dark .tool-row__link { color: rgb(var(--color-primary-400)); }
+.tool-row__link:focus-visible { outline: 2px solid rgb(var(--color-primary-500)); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .tool-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "desc" "tags" "link"; }
+}
+
+/* Reduced motion: drop the node scale. */
+@media (prefers-reduced-motion: reduce) {
+  .net-link circle, .btn-primary, .btn-quiet { transition: none; }
+  .net-link:hover circle, .net-link:focus-visible circle { transform: none; }
+}
+
+/* Software page: the index needs more than the 65ch prose measure. */
+.article-content:has(.tool-index) { max-width: 60rem; }
+
+/* Network labels: halo in the page colour so they stay legible over edges. */
+.net-link text { paint-order: stroke; stroke: rgb(var(--color-neutral-50)); stroke-width: 6px; }
+.dark .net-link text { stroke: rgb(var(--color-neutral-800)); }
