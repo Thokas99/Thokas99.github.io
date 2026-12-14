@@ -226,19 +226,26 @@ p, li { text-wrap: pretty; }
   .main-menu a, .tool-row__link { display: inline-block; min-height: 44px; line-height: 44px; }
 }
 
-/* Cursor glow: a soft teal disc that eases toward the pointer (transform + transition only). */
+/* Cursor light: a small soft disc that eases toward the pointer (transform + transition only). */
 html.cursor-glow body::after {
   content: "";
   position: fixed;
   top: 0;
   left: 0;
-  width: 36rem;
-  height: 36rem;
+  width: 16rem;
+  height: 16rem;
   z-index: -1;
   pointer-events: none;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(87 156 181 / 0.22), transparent 70%), radial-gradient(closest-side, transparent 18%, rgb(168 198 215 / 0.2) 19%, transparent 21%);
-  transform: translate3d(calc(var(--mx, 50vw) - 18rem), calc(var(--my, 40vh) - 18rem), 0);
+  background: radial-gradient(closest-side, rgb(87 156 181 / 0.22), transparent);
+  transform: translate3d(calc(var(--mx, 50vw) - 8rem), calc(var(--my, 40vh) - 8rem), 0);
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 html:not(.dark).cursor-glow body::after { opacity: 0.6; }
+
+/* Parallax: the colour fields lean toward the pointer. The individual `translate` property
+   composes with the drift animation's `transform`, so neither overrides the other. */
+html.cursor-glow body::before {
+  translate: calc(var(--px, 0) * -6%) calc(var(--py, 0) * -6%);
+  transition: translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
