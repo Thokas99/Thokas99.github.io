@@ -74,7 +74,7 @@ article.group a:not([class]) {
   max-width: 34rem;
   font-size: 1.25rem;
   line-height: 1.55;
-  color: rgb(var(--color-neutral-500));
+  color: rgb(var(--color-neutral-600));
 }
 .dark .home-map__lead { color: rgb(var(--color-neutral-300)); }
 .home-map__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
@@ -128,13 +128,13 @@ article.group a:not([class]) {
 .home-areas__list li::before {
   content: counter(area, decimal-leading-zero);
   font-size: 0.875rem;
-  color: rgb(var(--color-neutral-500));
+  color: rgb(var(--color-neutral-600));
 }
 .dark .home-areas__list li::before { color: rgb(var(--color-neutral-300)); }
 .home-areas__list h2 { margin: 0.25rem 0 0.5rem; font-size: 1.25rem; font-weight: 700; }
 .home-areas__list h2 a { text-decoration: none; }
 .home-areas__list h2 a:hover { color: rgb(var(--color-primary-500)); }
-.home-areas__list p { margin: 0; color: rgb(var(--color-neutral-500)); }
+.home-areas__list p { margin: 0; color: rgb(var(--color-neutral-600)); }
 .dark .home-areas__list p { color: rgb(var(--color-neutral-300)); }
 .home-areas__focus { margin-top: 2.5rem; font-weight: 600; }
 
@@ -183,28 +183,6 @@ article.group a:not([class]) {
 .article-content:has(.tool-index) { max-width: 60rem; }
 
 
-/* Drifting colour fields: three soft blurs in the Latent Geometry blues, moved with transform only. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: -20%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40% 40% at 20% 25%, rgb(54 90 121 / 0.55), transparent 70%),
-    radial-gradient(35% 35% at 80% 30%, rgb(87 156 181 / 0.3), transparent 70%),
-    radial-gradient(45% 45% at 55% 85%, rgb(57 74 85 / 0.55), transparent 70%);
-  animation: lg-drift 12s ease-in-out infinite alternate;
-}
-html:not(.dark) body::before { opacity: 0.55; }
-@keyframes lg-drift {
-  from { transform: translate3d(-8%, -6%, 0) scale(1); }
-  to   { transform: translate3d(8%, 7%, 0) scale(1.15); }
-}
-@media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; }
-}
-
 /* Detector: balanced headings and no one-word last lines. */
 h1, h2, h3, h4 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
@@ -226,26 +204,9 @@ p, li { text-wrap: pretty; }
   .main-menu a, .tool-row__link { display: inline-block; min-height: 44px; line-height: 44px; }
 }
 
-/* Cursor light: a small soft disc that eases toward the pointer (transform + transition only). */
-html.cursor-glow body::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 16rem;
-  height: 16rem;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(87 156 181 / 0.22), transparent);
-  transform: translate3d(calc(var(--mx, 50vw) - 8rem), calc(var(--my, 40vh) - 8rem), 0);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-html:not(.dark).cursor-glow body::after { opacity: 0.6; }
+/* Dot-grid wave background: drawn by layouts/partials/extend-footer.html. */
+#dot-wave { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
-/* Parallax: the colour fields lean toward the pointer. The individual `translate` property
-   composes with the drift animation's `transform`, so neither overrides the other. */
-html.cursor-glow body::before {
-  translate: calc(var(--px, 0) * -6%) calc(var(--py, 0) * -6%);
-  transition: translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
+/* Hallmark 34: clip, not hidden, so the sticky header keeps working. */
+html, body { overflow-x: clip; }
+.btn-primary:active, .btn-quiet:active { transform: translateY(1px); }
