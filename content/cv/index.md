@@ -1,19 +1,22 @@
 ---
 title: "Curriculum Vitae"
 description: "Experience, education and skills."
-showHero: true
-heroStyle: "background"
-imagePosition: "100% 50%"
+showHero: false
 ---
 
 Computational biologist with a background in computational oncology, single-cell
 analysis, transcriptomics, statistics and machine learning.
 
 {{< button href="/assets/files/Thomas_Sirchi_CV.pdf" >}}Download CV (PDF){{< /button >}}
+{{< button href="/assets/files/Thomas_Sirchi_CV.md" >}}Plain text{{< /button >}}
 
 ## Experience
 
 {{< timeline >}}
+{{< timelineItem icon="flask" badge="2026–⁠present" header="PhD researcher, Cancer Ecosystems and Metastasis Lab" subheader="Université libre de Bruxelles, Institut Jules Bordet" md="true" >}}
+Doctoral scholarship at ULB, supervised by Dr. Panagiotis Karras. Project:
+*Uncovering immune cell dynamics upon immune directed therapies in solid tumors*.
+{{< /timelineItem >}}
 {{< timelineItem icon="code" badge="2025–⁠26" header="Bioinformatician, Functional Oncology" subheader="Casa Sollievo della Sofferenza IRCCS" md="true" >}}
 - Analysed lung adenocarcinoma scRNA-seq data to study tumour plasticity and
   state transitions, using trajectory inference and RNA velocity.

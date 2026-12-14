@@ -54,7 +54,7 @@ article.group a:not([class]) {
 /* Home: thesis beside the network; one column below 900px. */
 .home-map {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 3rem;
   align-items: center;
   max-width: 72rem;
@@ -93,22 +93,20 @@ article.group a:not([class]) {
 .btn-quiet:hover { border-color: rgb(var(--color-primary-500)); color: rgb(var(--color-primary-600)); }
 .dark .btn-quiet { border-color: rgb(var(--color-neutral-700)); }
 .dark .btn-quiet:hover { color: rgb(var(--color-primary-400)); }
-.btn-primary:focus-visible, .btn-quiet:focus-visible, .net-link:focus-visible {
+.btn-primary:focus-visible, .btn-quiet:focus-visible {
   outline: 2px solid rgb(var(--color-primary-500));
   outline-offset: 3px;
 }
 
-/* The network: palette tokens only; nodes are cell-type colours from the MrVI analysis. */
-.home-map__figure { margin: 0; }
-.home-map__figure svg { width: 100%; height: auto; overflow: visible; }
-.net-edges path { fill: none; stroke: rgb(var(--color-neutral-400)); stroke-width: 1.5; opacity: 0.55; }
-.n-slate { fill: #394A55; } .n-blue { fill: #365A79; } .n-grey { fill: #7B8690; }
-.n-teal { fill: #579CB5; } .n-ice { fill: #A8C6D7; } .n-green { fill: #2D7D55; }
-.net-link { cursor: pointer; }
-.net-link circle { transition: transform 0.2s; transform-box: fill-box; transform-origin: center; }
-.net-link:hover circle, .net-link:focus-visible circle { transform: scale(1.5); }
-.net-link text { font-size: 17px; font-weight: 600; fill: rgb(var(--color-neutral-700)); }
-.dark .net-link text { fill: rgb(var(--color-neutral-200)); }
+.home-map__portrait {
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  justify-self: center;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1.5rem;
+}
 
 .home-areas { max-width: 72rem; margin: 0 auto; padding-bottom: 4rem; }
 .home-areas__intro { max-width: 44rem; font-size: 1.125rem; line-height: 1.7; }
@@ -130,8 +128,9 @@ article.group a:not([class]) {
 .home-areas__list li::before {
   content: counter(area, decimal-leading-zero);
   font-size: 0.875rem;
-  color: rgb(var(--color-neutral-400));
+  color: rgb(var(--color-neutral-500));
 }
+.dark .home-areas__list li::before { color: rgb(var(--color-neutral-300)); }
 .home-areas__list h2 { margin: 0.25rem 0 0.5rem; font-size: 1.25rem; font-weight: 700; }
 .home-areas__list h2 a { text-decoration: none; }
 .home-areas__list h2 a:hover { color: rgb(var(--color-primary-500)); }
@@ -170,21 +169,59 @@ article.group a:not([class]) {
 }
 .dark .tool-row__tags li { border-color: rgb(var(--color-neutral-700)); }
 .tool-row__link { grid-area: link; align-self: start; font-weight: 600; white-space: nowrap; color: rgb(var(--color-primary-600)); }
-.dark .tool-row__link { color: rgb(var(--color-primary-400)); }
+.dark .tool-row__link { color: rgb(var(--color-primary-300)); }
 .tool-row__link:focus-visible { outline: 2px solid rgb(var(--color-primary-500)); outline-offset: 3px; }
 @media (max-width: 720px) {
   .tool-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "desc" "tags" "link"; }
 }
 
-/* Reduced motion: drop the node scale. */
 @media (prefers-reduced-motion: reduce) {
-  .net-link circle, .btn-primary, .btn-quiet { transition: none; }
-  .net-link:hover circle, .net-link:focus-visible circle { transform: none; }
+  .btn-primary, .btn-quiet { transition: none; }
 }
 
 /* Software page: the index needs more than the 65ch prose measure. */
 .article-content:has(.tool-index) { max-width: 60rem; }
 
-/* Network labels: halo in the page colour so they stay legible over edges. */
-.net-link text { paint-order: stroke; stroke: rgb(var(--color-neutral-50)); stroke-width: 6px; }
-.dark .net-link text { stroke: rgb(var(--color-neutral-800)); }
+
+/* Drifting colour fields: three soft blurs in the Latent Geometry blues, moved with transform only. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 40% at 20% 25%, rgb(54 90 121 / 0.35), transparent 70%),
+    radial-gradient(35% 35% at 80% 30%, rgb(87 156 181 / 0.22), transparent 70%),
+    radial-gradient(45% 45% at 55% 85%, rgb(57 74 85 / 0.45), transparent 70%);
+  animation: lg-drift 25s ease-in-out infinite alternate;
+}
+html:not(.dark) body::before { opacity: 0.55; }
+@keyframes lg-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to   { transform: translate3d(3%, 3%, 0) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+/* Detector: balanced headings and no one-word last lines. */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Tool names at full foreground strength. */
+.tool-row__name { color: rgb(var(--color-neutral-800)); }
+.dark .tool-row__name { color: rgb(var(--color-neutral-50)); }
+
+/* CV actions: a row with a gap; the theme's buttons otherwise touch. */
+.article-content p:has(> a.\!rounded-md), .article-content p:has(> a[href$="Thomas_Sirchi_CV.pdf"]) { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Mobile: smaller portrait, CV timeline uses the width, 44px nav targets. */
+@media (max-width: 720px) {
+  .home-map__portrait { max-width: 14rem; justify-self: start; }
+  .home-map__actions .btn-primary, .home-map__actions .btn-quiet { flex: 1 1 auto; text-align: center; }
+  .article-content .block.p-6 { padding: 1rem; }
+}
+@media (pointer: coarse) {
+  .main-menu a, .tool-row__link { display: inline-block; min-height: 44px; line-height: 44px; }
+}

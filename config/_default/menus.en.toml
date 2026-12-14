@@ -12,3 +12,18 @@
   name = "CV"
   pageRef = "cv"
   weight = 30
+
+[[footer]]
+  name = "Email"
+  url = "mailto:thomasirchi@gmail.com"
+  weight = 10
+
+[[footer]]
+  name = "ORCID"
+  url = "https://orcid.org/0009-0002-7573-8766"
+  weight = 20
+
+[[footer]]
+  name = "GitHub"
+  url = "https://github.com/Thokas99"
+  weight = 30
