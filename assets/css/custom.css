@@ -1,9 +1,32 @@
 /* Latent Geometry additions. Colours come from the --lg-* palette in schemes/latent-geometry.css. */
 
-/* Header mark: the Origin SVG is inlined by Blowfish without a size. */
-.logo svg {
-  width: 2rem;
-  height: 2rem;
+/* Header mark: the portrait, cropped to a circle. The theme's img rule caps it at 5rem
+   and keeps the aspect ratio, so fix both sides to stay square. */
+.logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Polish: the home caption is a plain label, not tracked capitals (Hallmark gate 9). */
+p.landing-rise.uppercase {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 1.125rem;
+}
+
+/* Polish: the chain icon after "View on GitHub" and the hero buttons says nothing
+   the link text does not (gate 10). The star badge on GitHub buttons is not affected. */
+a.not-prose > span.icon:last-child,
+article.group > a > span.icon:last-child {
+  display: none;
+}
+
+/* Polish: card body text one step brighter on the dark ground. */
+.dark article.group > div {
+  color: rgb(var(--color-neutral-300));
 }
 
 /* Section backdrops (Manifold, Topology, Nexus banner): the theme's background hero is
