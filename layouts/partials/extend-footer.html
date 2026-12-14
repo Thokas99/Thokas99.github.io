@@ -1,0 +1,11 @@
+{{/* Cursor glow: moves one fixed element with transform only; skipped for touch and reduced motion. */}}
+<script>
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    const root = document.documentElement.style;
+    addEventListener("pointermove", e => {
+      root.setProperty("--mx", e.clientX + "px");
+      root.setProperty("--my", e.clientY + "px");
+    }, { passive: true });
+    document.documentElement.classList.add("cursor-glow");
+  }
+</script>

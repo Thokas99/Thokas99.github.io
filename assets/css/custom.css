@@ -194,7 +194,7 @@ body::before {
     radial-gradient(40% 40% at 20% 25%, rgb(54 90 121 / 0.35), transparent 70%),
     radial-gradient(35% 35% at 80% 30%, rgb(87 156 181 / 0.22), transparent 70%),
     radial-gradient(45% 45% at 55% 85%, rgb(57 74 85 / 0.45), transparent 70%);
-  animation: lg-drift 25s ease-in-out infinite alternate;
+  animation: lg-drift 12s ease-in-out infinite alternate;
 }
 html:not(.dark) body::before { opacity: 0.55; }
 @keyframes lg-drift {
@@ -225,3 +225,20 @@ p, li { text-wrap: pretty; }
 @media (pointer: coarse) {
   .main-menu a, .tool-row__link { display: inline-block; min-height: 44px; line-height: 44px; }
 }
+
+/* Cursor glow: a soft teal disc that eases toward the pointer (transform + transition only). */
+html.cursor-glow body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36rem;
+  height: 36rem;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(87 156 181 / 0.22), transparent);
+  transform: translate3d(calc(var(--mx, 50vw) - 18rem), calc(var(--my, 40vh) - 18rem), 0);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html:not(.dark).cursor-glow body::after { opacity: 0.6; }
