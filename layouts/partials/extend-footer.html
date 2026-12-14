@@ -8,7 +8,7 @@
   document.body.prepend(cv);
   const ctx = cv.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const P = { spacing: 30, dot: 0.2, scale: 420, speed: 0.35, angle: 25, falloff: 2.2, alpha: { dark: 0.32, light: 0.2 }, mouse: 140 };
+  const P = { spacing: 30, dot: 0.09, scale: 420, speed: 0.35, angle: 25, falloff: 2.2, alpha: { dark: 0.22, light: 0.14 }, mouse: 140 };
   let W, H, dpr, trough, crest, peak, t0 = performance.now(), last = 0;
   const styles = []; // fill styles by quantised level: no per-dot string building
   const m = { x: -1e4, y: -1e4, s: 0, seen: 0 };
@@ -46,7 +46,7 @@
         const k = Math.min(1, w + g);
         const r = P.spacing * P.dot * (0.55 + 0.9 * k);
         const q = Math.round(k * 24);
-        ctx.fillStyle = styles[q] ??= `rgba(${trough.map((v, i) => Math.round(v + (crest[i] - v) * q / 24)).join(",")},${(0.12 + (peak - 0.12) * q / 24).toFixed(3)})`;
+        ctx.fillStyle = styles[q] ??= `rgba(${trough.map((v, i) => Math.round(v + (crest[i] - v) * q / 24)).join(",")},${(0.08 + (peak - 0.08) * q / 24).toFixed(3)})`;
         ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
       }
     }
