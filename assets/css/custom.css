@@ -161,11 +161,9 @@ article.group a:not([class]) {
 }
 .dark .tool-row__tags li { border-color: rgb(var(--color-neutral-700)); }
 .tool-row__link { grid-area: link; align-self: start; justify-self: start; font-weight: 600; white-space: nowrap; color: rgb(var(--color-primary-600)); }
-.tool-row__link, .home-areas__profiles a { display: inline-flex; align-items: center; gap: 0.4rem; }
-.home-areas__profiles { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.75rem; }
-.home-areas__profiles a, #site-footer nav a { min-height: 44px; }
-.home-areas__profiles a { text-decoration: underline; text-underline-offset: 0.2em; }
-.home-areas__profiles a:focus-visible, #site-footer nav a:focus-visible {
+.tool-row__link { display: inline-flex; align-items: center; gap: 0.4rem; }
+#site-footer nav a { min-height: 44px; }
+#site-footer nav a:focus-visible {
   outline: 2px solid rgb(var(--color-primary-500));
   outline-offset: 3px;
 }
