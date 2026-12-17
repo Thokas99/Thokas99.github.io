@@ -13,9 +13,9 @@ Open-source tools I build or contribute to, in Rust, R, Python and Nextflow.
 Resource-aware splicing quantification for single-cell data: counts spliced,
 unspliced and ambiguous molecules for RNA velocity analysis.
 {{< /tool >}}
-{{< tool name="veryMAD" url="https://github.com/Thokas99/veryMAD" label="View on GitHub" tags="R, Python" >}}
-Transparent MAD scaling and auditable QC flagging for omics metadata, in R and,
-as [veryMADpy](https://github.com/Thokas99/veryMADpy), for Python and AnnData.
+{{< tool name="veryMADpy" url="https://github.com/Thokas99/veryMADpy" label="View on GitHub" tags="Python" >}}
+Transparent MAD scaling and auditable QC flagging for omics metadata in Python
+and AnnData.
 {{< /tool >}}
 {{< tool name="ComBat-refQL" url="https://github.com/Thokas99/ComBat-refQL" label="View on GitHub" tags="R, bulk RNA-seq" >}}
 Reference-batch correction for bulk RNA-seq counts, using quasi-likelihood
