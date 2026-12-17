@@ -51,7 +51,7 @@ article.group a:not([class]) {
 
 /* ---- Research map redesign ---- */
 
-/* Home: thesis beside the network; one column below 900px. */
+/* Home: introduction beside the portrait, stacked on narrow screens. */
 .home-map {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -117,20 +117,12 @@ article.group a:not([class]) {
   margin: 2.5rem 0 0;
   padding: 0;
   list-style: none;
-  counter-reset: area;
 }
 .home-areas__list li {
-  counter-increment: area;
   padding-top: 1rem;
   border-top: 1px solid rgb(var(--color-neutral-300));
 }
 .dark .home-areas__list li { border-top-color: rgb(var(--color-neutral-700)); }
-.home-areas__list li::before {
-  content: counter(area, decimal-leading-zero);
-  font-size: 0.875rem;
-  color: rgb(var(--color-neutral-600));
-}
-.dark .home-areas__list li::before { color: rgb(var(--color-neutral-300)); }
 .home-areas__list h2 { margin: 0.25rem 0 0.5rem; font-size: 1.25rem; font-weight: 700; }
 .home-areas__list h2 a { text-decoration: none; }
 .home-areas__list h2 a:hover { color: rgb(var(--color-primary-500)); }
@@ -194,14 +186,28 @@ p, li { text-wrap: pretty; }
 /* CV actions: a row with a gap; the theme's buttons otherwise touch. */
 .article-content p:has(> a.\!rounded-md), .article-content p:has(> a[href$="Thomas_Sirchi_CV.pdf"]) { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-/* Mobile: smaller portrait, CV timeline uses the width, 44px nav targets. */
-@media (max-width: 720px) {
-  .home-map__portrait { max-width: 14rem; justify-self: start; }
-  .home-map__actions .btn-primary, .home-map__actions .btn-quiet { flex: 1 1 auto; text-align: center; }
-  .article-content .block.p-6 { padding: 1rem; }
+.mobile-header-row > :is(button, label),
+#mobile-menu-dialog nav a {
+  min-width: 44px;
+  min-height: 44px;
 }
-@media (pointer: coarse) {
-  .main-menu a, .tool-row__link { display: inline-block; min-height: 44px; line-height: 44px; }
+
+@media (max-width: 720px) {
+  .home-map { gap: 1.5rem; padding: 1rem 0 2rem; }
+  .home-map__title { font-size: clamp(2.25rem, 8vw, 3.25rem); }
+  .home-map__lead { margin-top: 0.75rem; font-size: 1.0625rem; }
+  .home-map__actions { margin-top: 1.25rem; }
+  .home-map__actions .btn-primary { flex: 1 0 100%; }
+  .home-map__actions .btn-quiet { flex: 1 1 0; }
+  .home-map__actions a { text-align: center; }
+  .home-map__portrait { max-width: 8rem; justify-self: start; border-radius: 1rem; }
+  .home-areas__list { gap: 1.25rem; margin-top: 1.5rem; }
+  .home-areas__focus { margin-top: 1.5rem; }
+  #hero-background { height: 12rem; }
+  .article-content .block.p-6 { padding: 1rem; }
+  .article-content .block.p-6 > .flex.justify-between { flex-direction: column; }
+  .article-content .block.p-6 > .flex.justify-between > h3 { margin: 0 0 0.75rem; }
+  .tool-row__link { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; }
 }
 
 /* Dot-grid wave background: drawn by layouts/partials/extend-footer.html. */
