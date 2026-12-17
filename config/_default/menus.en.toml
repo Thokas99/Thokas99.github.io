@@ -15,15 +15,18 @@
 
 [[footer]]
   name = "Email"
+  pre = "envelope"
   url = "mailto:thomasirchi@gmail.com"
   weight = 10
 
 [[footer]]
   name = "ORCID"
+  pre = "orcid"
   url = "https://orcid.org/0009-0002-7573-8766"
   weight = 20
 
 [[footer]]
   name = "GitHub"
+  pre = "github"
   url = "https://github.com/Thokas99"
   weight = 30

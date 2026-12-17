@@ -27,4 +27,9 @@
     {{ end }}
   </ol>
   <p class="home-areas__focus">{{ .Params.focus }}</p>
+  <nav class="home-areas__profiles" aria-label="Contact and profiles">
+    {{ range .Site.Menus.footer }}
+      <a href="{{ .URL }}"><span aria-hidden="true">{{ partial "icon.html" .Pre }}</span>{{ .Name }}</a>
+    {{ end }}
+  </nav>
 </section>

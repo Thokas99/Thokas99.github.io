@@ -3,5 +3,9 @@
   <h3 class="tool-row__name">{{ $name }}</h3>
   <div class="tool-row__desc">{{ .Inner | markdownify }}</div>
   <ul class="tool-row__tags">{{ range (split (.Get "tags") ",") }}<li>{{ trim . " " }}</li>{{ end }}</ul>
-  <a class="tool-row__link" href="{{ .Get "url" }}" aria-label="{{ .Get "label" }}: {{ $name }}">{{ .Get "label" }}</a>
+  {{ $url := .Get "url" }}
+  <a class="tool-row__link" href="{{ $url }}" aria-label="{{ .Get "label" }}: {{ $name }}">
+    {{ if eq (urls.Parse $url).Hostname "github.com" }}<span aria-hidden="true">{{ partial "icon.html" "github" }}</span>{{ end }}
+    {{ .Get "label" }}
+  </a>
 </li>
