@@ -1,0 +1,71 @@
+{{/* Dot-grid wave: dots brighten and scale in a travelling wave; a soft light follows the pointer.
+     Canvas 2D at ~30fps, paused when the tab is hidden, one static frame under reduced motion. */}}
+<script>
+(() => {
+  const cv = document.createElement("canvas");
+  cv.id = "dot-wave";
+  cv.setAttribute("aria-hidden", "true");
+  document.body.prepend(cv);
+  const ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const P = { spacing: 30, dot: 0.09, scale: 420, speed: 0.35, angle: 25, falloff: 2.2, alpha: { dark: 0.22, light: 0.14 }, mouse: 140 };
+  let W, H, dpr, trough, crest, peak, t0 = performance.now(), last = 0;
+  const styles = []; // fill styles by quantised level: no per-dot string building
+  const m = { x: -1e4, y: -1e4, s: 0, seen: 0 };
+
+  // Palette tokens, so the dots follow the theme and its dark/light switch.
+  const rgb = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const readColours = () => {
+    const dark = document.documentElement.classList.contains("dark");
+    peak = dark ? P.alpha.dark : P.alpha.light;
+    styles.length = 0;
+    trough = rgb(dark ? "--color-neutral-600" : "--color-neutral-300");
+    crest = rgb(dark ? "--color-primary-400" : "--color-primary-600");
+    // a "r, g, b" token to numbers, for mixing
+    [trough, crest] = [trough, crest].map(s => s.split(",").map(Number));
+  };
+  const resize = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  const draw = now => {
+    const t = (now - t0) / 1000;
+    const a = P.angle * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    // the light fades out ~1.5s after the pointer stops
+    m.s += ((now - m.seen < 1500 ? 1 : 0) - m.s) * 0.08;
+    ctx.clearRect(0, 0, W, H);
+    for (let y = P.spacing / 2; y < H; y += P.spacing) {
+      for (let x = P.spacing / 2; x < W; x += P.spacing) {
+        let w = 0.5 + 0.5 * Math.sin((x * ca + y * sa) / P.scale * 6.283 - t * P.speed * 6.283);
+        w = Math.pow(w, P.falloff);
+        const dx = x - m.x, dy = y - m.y;
+        const g = m.s * Math.exp(-(dx * dx + dy * dy) / (2 * P.mouse * P.mouse));
+        const k = Math.min(1, w + g);
+        const r = P.spacing * P.dot * (0.55 + 0.9 * k);
+        const q = Math.round(k * 24);
+        ctx.fillStyle = styles[q] ??= `rgba(${trough.map((v, i) => Math.round(v + (crest[i] - v) * q / 24)).join(",")},${(0.08 + (peak - 0.08) * q / 24).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+      }
+    }
+  };
+  const loop = now => {
+    if (!document.hidden && now - last > 33) { last = now; draw(now); }
+    requestAnimationFrame(loop);
+  };
+
+  readColours(); resize();
+  let rz = 0;
+  addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { resize(); if (still) draw(performance.now()); }); });
+  new MutationObserver(() => { readColours(); if (still) draw(performance.now()); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  if (still) draw(performance.now());
+  else {
+    if (matchMedia("(hover: hover)").matches)
+      addEventListener("pointermove", e => { m.x = e.clientX; m.y = e.clientY; m.seen = performance.now(); }, { passive: true });
+    requestAnimationFrame(loop);
+  }
+})();
+</script>

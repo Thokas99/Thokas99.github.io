@@ -9,17 +9,17 @@ I study how cancer cells change state, interact with their microenvironment and
 become aggressive or metastatic, and I build the computational methods needed to
 see these processes in high-dimensional molecular data.
 
-## Cancer ecosystems and metastasis
+## Cancer ecosystems {#cancer-ecosystems-and-metastasis}
 
 How tumours progress to metastasis, how tumour biology differs between organs,
 and how malignant cells interact with the tissues they colonise.
 
-## Tumour heterogeneity and plasticity
+## Tumour plasticity {#tumour-heterogeneity-and-plasticity}
 
 How malignant cells switch between transcriptional states, and which of these
 states are linked to treatment response.
 
-## Single-cell and spatial multi-omics
+## Single-cell & spatial omics {#single-cell-and-spatial-multi-omics}
 
 Using single-cell transcriptomics and multi-omics integration to separate
 cellular states and programmes, with a growing focus on spatial data.
