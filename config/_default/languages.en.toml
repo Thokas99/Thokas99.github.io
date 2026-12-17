@@ -9,13 +9,12 @@ title = "Thomas Sirchi"
   isoCode = "en"
   rtl = false
   dateFormat = "2 January 2006"
-  logo = "img/profile.jpg"
+  logo = "img/origin.svg"
   description = "Computational biologist working on cancer genomics, single-cell and multi-omics data."
   copyright = "© Thomas Sirchi"
 
 [params.author]
   name = "Thomas Sirchi"
-  image = "img/profile.jpg"
   headline = "Computational biologist · Cancer genomics · Single-cell & multi-omics"
   links = [
     { orcid = "https://orcid.org/0009-0002-7573-8766" },

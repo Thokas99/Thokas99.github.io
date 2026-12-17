@@ -1,19 +1,12 @@
-{{/* Home: thesis and actions beside the portrait, then the three research areas. */}}
 {{ $areas := .Params.areas }}
 <section class="home-map">
-  <div class="home-map__text">
-    <h1 class="home-map__title">{{ .Title }}</h1>
-    <p class="home-map__lead">{{ .Params.lead }}</p>
-    <div class="home-map__actions">
-      <a class="btn-primary" href="{{ "research/" | relLangURL }}">Read the research</a>
-      <a class="btn-quiet" href="{{ "software/" | relLangURL }}">Software</a>
-      <a class="btn-quiet" href="{{ "cv/" | relLangURL }}">CV</a>
-    </div>
+  <h1 class="home-map__title">{{ .Title }}</h1>
+  <p class="home-map__lead">{{ .Params.lead }}</p>
+  <div class="home-map__actions">
+    <a class="btn-primary" href="{{ "research/" | relLangURL }}">Read the research</a>
+    <a class="btn-quiet" href="{{ "software/" | relLangURL }}">Software</a>
+    <a class="btn-quiet" href="{{ "cv/" | relLangURL }}">CV</a>
   </div>
-  {{ with resources.Get "img/profile.jpg" }}
-    {{ $img := .Fill "640x640 q85" }}
-    <img class="home-map__portrait" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Portrait of Thomas Sirchi">
-  {{ end }}
 </section>
 
 <section class="home-areas">

@@ -22,7 +22,7 @@ Static Hugo site on the Blowfish theme (git submodule), deployed on GitHub Pages
 Software page lists four open-source tools (Rust, R, Python, Nextflow) with GitHub links. Keep every existing link, the CV PDF, and the copy as written unless a rule names it.
 
 ## Brand Commitments
-Latent Geometry identity (slate and blue palette from the MrVI analysis, `assets/css/schemes/latent-geometry.css`), the Origin mark and Nexus artwork, and the portrait `assets/img/profile.jpg` as header logo.
+Latent Geometry identity (slate and blue palette from the MrVI analysis, `assets/css/schemes/latent-geometry.css`), the Origin mark as header logo, and Nexus artwork. The homepage leads with text rather than a portrait.
 
 ## Evidence on Hand
 Real: the existing text, the portrait, the Latent Geometry artwork, repo names/languages on the Software page. Absent, never to invent: figures from his data, publications, metrics, testimonials, logos. (Confirmed 2026-12-14: nothing new to show.)

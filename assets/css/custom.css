@@ -1,14 +1,12 @@
 /* Latent Geometry additions. Colours come from the --lg-* palette in schemes/latent-geometry.css. */
 
-/* Header mark: the portrait, cropped to a circle. The theme's img rule caps it at 5rem
-   and keeps the aspect ratio, so fix both sides to stay square. */
+/* Blowfish inlines the Origin SVG inside the logo wrapper. */
 .logo {
+  display: block;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 9999px;
-  object-fit: cover;
-  object-position: 50% 30%;
 }
+.logo svg { width: 100%; height: 100%; }
 
 /* Polish: the home caption is a plain label, not tracked capitals (Hallmark gate 9). */
 p.landing-rise.uppercase {
@@ -51,12 +49,7 @@ article.group a:not([class]) {
 
 /* ---- Research map redesign ---- */
 
-/* Home: introduction beside the portrait, stacked on narrow screens. */
 .home-map {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: center;
   max-width: 72rem;
   margin: 0 auto;
   padding: 3rem 0 4rem;
@@ -98,16 +91,6 @@ article.group a:not([class]) {
   outline-offset: 3px;
 }
 
-.home-map__portrait {
-  width: 100%;
-  max-width: 24rem;
-  height: auto;
-  justify-self: center;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 1.5rem;
-}
-
 .home-areas { max-width: 72rem; margin: 0 auto; padding-bottom: 4rem; }
 .home-areas__intro { max-width: 44rem; font-size: 1.125rem; line-height: 1.7; }
 .home-areas__list {
@@ -131,7 +114,7 @@ article.group a:not([class]) {
 .home-areas__focus { margin-top: 2.5rem; font-weight: 600; }
 
 @media (max-width: 900px) {
-  .home-map { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 1.5rem; }
+  .home-map { padding-top: 1.5rem; }
   .home-areas__list { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -199,14 +182,13 @@ p, li { text-wrap: pretty; }
 }
 
 @media (max-width: 720px) {
-  .home-map { gap: 1.5rem; padding: 1rem 0 2rem; }
+  .home-map { padding: 1rem 0 2rem; }
   .home-map__title { font-size: clamp(2.25rem, 8vw, 3.25rem); }
   .home-map__lead { margin-top: 0.75rem; font-size: 1.0625rem; }
   .home-map__actions { margin-top: 1.25rem; }
   .home-map__actions .btn-primary { flex: 1 0 100%; }
   .home-map__actions .btn-quiet { flex: 1 1 0; }
   .home-map__actions a { text-align: center; }
-  .home-map__portrait { max-width: 8rem; justify-self: start; border-radius: 1rem; }
   .home-areas__list { gap: 1.25rem; margin-top: 1.5rem; }
   .home-areas__focus { margin-top: 1.5rem; }
   #hero-background { height: 12rem; }
