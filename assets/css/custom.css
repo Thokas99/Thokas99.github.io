@@ -27,13 +27,6 @@ article.group > a > span.icon:last-child {
   color: rgb(var(--color-neutral-300));
 }
 
-/* Section backdrops (Manifold, Topology, Nexus banner): the theme's background hero is
-   800px tall, which would blow up these 1672x313 banners. Keep it close to their
-   own proportions; each page picks its crop with imagePosition. */
-#hero-background {
-  height: clamp(14rem, 24vw, 26rem);
-}
-
 /* Feature-card icon tiles: the theme asks for primary-950 in dark mode, a shade
    the palette does not have, so the light tint showed instead. */
 .dark article.group > span.inline-flex {
@@ -191,19 +184,19 @@ p, li { text-wrap: pretty; }
   .home-map__actions a { text-align: center; }
   .home-areas__list { gap: 1.25rem; margin-top: 1.5rem; }
   .home-areas__focus { margin-top: 1.5rem; }
-  #hero-background { height: 12rem; }
   .article-content .block.p-6 { padding: 1rem; }
   .article-content .block.p-6 > .flex.justify-between { flex-direction: column; }
   .article-content .block.p-6 > .flex.justify-between > h3 { margin: 0 0 0.75rem; }
   .tool-row__link { min-height: 44px; }
 }
 
-/* Dot-grid wave background: drawn by layouts/partials/extend-footer.html. */
-#dot-wave { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
-  /* dots stay full strength in the margins and dim behind the reading column, on every page */
-  --col: 0.2;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(50% - 36rem), rgb(0 0 0 / var(--col)) calc(50% - 27rem), rgb(0 0 0 / var(--col)) calc(50% + 27rem), #000 calc(50% + 36rem));
-  mask-image: linear-gradient(90deg, #000 calc(50% - 36rem), rgb(0 0 0 / var(--col)) calc(50% - 27rem), rgb(0 0 0 / var(--col)) calc(50% + 27rem), #000 calc(50% + 36rem)); }
+body {
+  background-image: radial-gradient(circle, rgba(var(--color-primary-600), 0.12) 1px, transparent 2px);
+  background-size: 30px 30px;
+}
+.dark body {
+  background-image: radial-gradient(circle, rgba(var(--color-primary-400), 0.17) 1px, transparent 2px);
+}
 
 /* Hallmark 34: clip, not hidden, so the sticky header keeps working. */
 html, body { overflow-x: clip; }
