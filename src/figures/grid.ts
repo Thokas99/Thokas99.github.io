@@ -9,7 +9,6 @@ export const COLOURS = {
   mint: "#56c2a3",
   violet: "#a58bf0",
   copper: "#e87948",
-  cream: "#e9dcc3",
 } as const;
 export type Colour = keyof typeof COLOURS;
 

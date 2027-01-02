@@ -7,23 +7,42 @@ const themes = [
   {
     id: "cancer-ecosystems-and-metastasis",
     title: "Cancer ecosystems",
-    text: "How tumours progress to metastasis, how tumour biology differs between organs, and how malignant cells interact with the tissues they colonise.",
+    text: "How tumours progress to metastasis, and how malignant cells interact with the tissues they colonise.",
   },
   {
     id: "tumour-heterogeneity-and-plasticity",
     title: "Tumour plasticity",
-    text: "How malignant cells switch between transcriptional states, and which of these states are linked to treatment response.",
+    text: "How malignant cells switch between transcriptional states, and which states are linked to treatment response.",
   },
   {
     id: "single-cell-and-spatial-multi-omics",
     title: "Single-cell & spatial omics",
-    text: "Using single-cell transcriptomics and multi-omics integration to separate cellular states and programmes, with a growing focus on spatial data.",
+    text: "Separating cellular states and programmes, with a growing focus on spatial data.",
   },
   {
     id: "methods",
     title: "Methods",
-    text: "Transparent, reproducible approaches to statistical genomics, quality control, batch correction and high-dimensional analysis, written in R, Python and Nextflow.",
+    text: "Statistical genomics, quality control, batch correction and high-dimensional analysis, in R, Python, Rust and Nextflow.",
   },
+];
+
+const assays = ["scRNA-seq", "RNA-seq", "miRNA-seq", "Methylation", "Genomic", "cfDNA"];
+/** Every project, and the data in it; all of it is in the CV. */
+const projects = [
+  { name: "Melanoma", when: "2026–present", methods: "Immune cell dynamics under immune-directed therapies" },
+  {
+    name: "Lung adenocarcinoma",
+    when: "2025–26",
+    methods: "Trajectory inference, RNA velocity, MOFA",
+    data: ["scRNA-seq", "RNA-seq", "miRNA-seq", "Methylation", "Genomic"],
+  },
+  {
+    name: "Neutrophils across cancers",
+    when: "2024–25",
+    methods: "Reference atlas, immune deconvolution",
+    data: ["RNA-seq", "Methylation", "cfDNA"],
+  },
+  { name: "Paediatric leukaemia", when: "2024–25", methods: "XGBoost, neural networks, SHAP", data: ["Genomic"] },
 ];
 ---
 
@@ -31,14 +50,43 @@ const themes = [
   heading="Research"
   description="How cancer cells change state, and the methods needed to see it in high-dimensional data."
 >
-  <Figure name="lineage" />
   <div class="page">
     <h1>Research</h1>
-    <p class="lead">
-      I study how cancer cells change state, interact with their microenvironment and become aggressive or
-      metastatic, and I build the computational methods needed to see these processes in high-dimensional
-      molecular data.
-    </p>
+    <p class="lead">How cancer cells change state, and the methods to see it.</p>
+
+    <section>
+      <h2 id="projects">Projects</h2>
+      <table class="projects">
+        <thead>
+          <tr>
+            <td></td>
+            {assays.map((assay) => <th scope="col"><span>{assay}</span></th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {projects.map(({ name, when, methods, data }) => (
+            <tr>
+              <th scope="row">
+                {name} <span class="when">{when}</span>
+                <p>{methods}</p>
+              </th>
+              {data ? (
+                assays.map((assay) =>
+                  data.includes(assay) ? (
+                    <td class="has"><span aria-hidden="true">##</span><span class="hidden">yes</span></td>
+                  ) : (
+                    <td><span aria-hidden="true">.</span></td>
+                  ),
+                )
+              ) : (
+                <td class="now" colspan={assays.length}><span aria-hidden="true">@ </span>in progress</td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
     {themes.map(({ id, title, text }) => (
       <section class="theme">
         <h2 id={id}>{title}</h2>
@@ -47,4 +95,5 @@ const themes = [
     ))}
     <p class="actions"><a class="button primary" href="/software/">See the software</a></p>
   </div>
+  <Figure name="lineage" />
 </Base>
