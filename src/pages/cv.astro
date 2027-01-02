@@ -1,0 +1,107 @@
+---
+import artwork from "../../assets/latent-geometry/artwork/nexus-banner.webp";
+import Entry from "../components/Entry.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base words={["Curriculum", "Vitae"]} description="Experience, education and skills." image={artwork.src}>
+  <div class="page">
+    <p class="lead">
+      Computational biologist with a background in computational oncology, single-cell analysis, transcriptomics,
+      statistics and machine learning.
+    </p>
+    <p class="actions">
+      <a class="button primary" href="/assets/files/Thomas_Sirchi_CV.pdf">Download CV (PDF)</a>
+      <a class="button" href="/assets/files/Thomas_Sirchi_CV.md">Plain text</a>
+    </p>
+
+    <section>
+      <h2 class="rule" id="experience">Experience</h2>
+      <ol class="entries">
+        <Entry
+          when="2026–present"
+          title="PhD researcher, Cancer Ecosystems and Metastasis Lab"
+          where="Université libre de Bruxelles, Institut Jules Bordet"
+        >
+          <p>
+            Doctoral scholarship at ULB, supervised by Dr. Panagiotis Karras. Project:{" "}
+            <em>Uncovering immune cell dynamics upon immune directed therapies in solid tumors</em>.
+          </p>
+        </Entry>
+        <Entry
+          when="2025–26"
+          title="Bioinformatician, Functional Oncology"
+          where="Casa Sollievo della Sofferenza IRCCS"
+        >
+          <ul>
+            <li>
+              Analysed lung adenocarcinoma scRNA-seq data to study tumour plasticity and state transitions, using
+              trajectory inference and RNA velocity.
+            </li>
+            <li>
+              Integrated miRNA-seq, bulk RNA-seq, DNA methylation, immune deconvolution and genomic alterations with
+              MOFA.
+            </li>
+            <li>
+              Built statistical and machine-learning models linking immune activation, PD-L1/IFNG phenotypes and
+              clinical variables.
+            </li>
+          </ul>
+        </Entry>
+        <Entry when="2022" title="Biotechnologist, Genotyping" where="MRC Harwell, Mary Lyon Centre">
+          <p>High-throughput TaqMan RT-PCR genotyping of engineered mouse models.</p>
+        </Entry>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="rule" id="research">Research</h2>
+      <ol class="entries">
+        <Entry when="2024–25" title="MSc thesis, Computational Oncology" where="University of Trento">
+          <ul>
+            <li>Built a reference atlas of neutrophil subtypes from methylation and RNA-seq data.</li>
+            <li>
+              Linked tumour-associated neutrophil signatures to prognosis and genomic instability across cancer
+              types, using immune deconvolution.
+            </li>
+            <li>Explored immune-derived cfDNA signals as non-invasive biomarkers.</li>
+          </ul>
+        </Entry>
+        <Entry when="Project" title="Paediatric ALL subtype classification">
+          <p>
+            Classified acute lymphoblastic leukaemia subtypes from large-scale genomic data with XGBoost and neural
+            networks, interpreted with SHAP. Presented at BITS 2024 and the 36th Pezcoller Symposium.
+          </p>
+        </Entry>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="rule" id="education">Education</h2>
+      <ol class="entries">
+        <Entry when="2025" title="MSc Quantitative and Computational Biology" where="University of Trento" />
+        <Entry when="2022" title="BSc Biological Sciences" where="University of Perugia" />
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="rule" id="skills">Skills</h2>
+      <ul>
+        <li><strong>Programming:</strong> R, Python, Bash, Nextflow</li>
+        <li>
+          <strong>Data:</strong> single-cell and bulk RNA-seq, miRNA-seq, spatial transcriptomics, multi-omics
+          integration
+        </li>
+        <li><strong>Methods:</strong> statistical modelling, machine learning, reproducible workflows</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="rule" id="languages">Languages</h2>
+      <ul>
+        <li>Italian (native)</li>
+        <li>English (C1)</li>
+      </ul>
+    </section>
+  </div>
+</Base>

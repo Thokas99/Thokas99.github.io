@@ -1,0 +1,23 @@
+---
+/**
+ * The ASCII scene, decoration only. A still is drawn at build time, so it is
+ * there without scripting; src/scripts/cells-player.ts then plays it at full width.
+ */
+import { snapshot } from "ascii.rest/kit";
+
+import { createScene, INKS, splitByInk } from "../ascii/cells.ts";
+
+interface Props {
+  /** The tumour on the home page, or only T cells on patrol. */
+  scene: "tumour" | "patrol";
+}
+
+const { scene } = Astro.props;
+const hasTumour = scene === "tumour";
+const still = snapshot(createScene({ columns: 200, rows: hasTumour ? 30 : 9, hasTumour }).piece, 0);
+if (!still.color) throw new Error("The still has no colours");
+---
+
+<div class:list={["cells", `cells-${scene}`]} data-cells={scene} aria-hidden="true">
+  {splitByInk(still.text, still.color).map((text, i) => <pre class={`a-${INKS[i]}`}>{text}</pre>)}
+</div>

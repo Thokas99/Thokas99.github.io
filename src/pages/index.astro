@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+
+const areas = [
+  {
+    title: "Cancer ecosystems",
+    href: "/research/#cancer-ecosystems-and-metastasis",
+    text: "Tumour heterogeneity, cell-state transitions, metastasis, treatment response and the tumour microenvironment.",
+  },
+  {
+    title: "Single-cell & spatial omics",
+    href: "/research/#single-cell-and-spatial-multi-omics",
+    text: "Single-cell and spatial transcriptomics, integrated with genomic and epigenomic data.",
+  },
+  {
+    title: "Methods",
+    href: "/research/#methods",
+    text: "Statistical genomics, machine learning, quality control, batch correction and reproducible workflows.",
+  },
+];
+---
+
+<Base
+  words={["Thomas", "Sirchi"]}
+  description="Computational biologist working on cancer genomics, single-cell and multi-omics data."
+  scene="tumour"
+>
+  <div class="intro">
+    <p class="lead">
+      I use high-dimensional molecular data to study how tumour cells change state, interact with their
+      microenvironment and respond to treatment.
+    </p>
+    <p class="actions">
+      <a class="button primary" href="/research/">Read the research</a>
+      <a class="button" href="/software/">Software</a>
+      <a class="button" href="/cv/">CV</a>
+    </p>
+  </div>
+
+  <section class="wide">
+    <p class="measure">
+      My work combines transcriptomics, single-cell biology, multi-omics integration, statistics and machine
+      learning, mostly in lung cancer and haematological malignancies. I care about analyses that are reproducible
+      and lead to results a biologist can act on.
+    </p>
+    <ul class="areas">
+      {areas.map(({ title, href, text }) => (
+        <li>
+          <h2 class="rule"><a href={href}>{title}</a></h2>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="focus">Current focus: tumour heterogeneity, cell-state plasticity and metastatic progression.</p>
+  </section>
+</Base>

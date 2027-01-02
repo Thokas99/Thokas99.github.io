@@ -1,0 +1,49 @@
+---
+import artwork from "../../assets/latent-geometry/artwork/manifold-banner.webp";
+import Base from "../layouts/Base.astro";
+
+// the ids are linked from elsewhere; keep them when a title changes
+const themes = [
+  {
+    id: "cancer-ecosystems-and-metastasis",
+    title: "Cancer ecosystems",
+    text: "How tumours progress to metastasis, how tumour biology differs between organs, and how malignant cells interact with the tissues they colonise.",
+  },
+  {
+    id: "tumour-heterogeneity-and-plasticity",
+    title: "Tumour plasticity",
+    text: "How malignant cells switch between transcriptional states, and which of these states are linked to treatment response.",
+  },
+  {
+    id: "single-cell-and-spatial-multi-omics",
+    title: "Single-cell & spatial omics",
+    text: "Using single-cell transcriptomics and multi-omics integration to separate cellular states and programmes, with a growing focus on spatial data.",
+  },
+  {
+    id: "methods",
+    title: "Methods",
+    text: "Transparent, reproducible approaches to statistical genomics, quality control, batch correction and high-dimensional analysis, written in R, Python and Nextflow.",
+  },
+];
+---
+
+<Base
+  words={["Research"]}
+  description="How cancer cells change state, and the methods needed to see it in high-dimensional data."
+  image={artwork.src}
+>
+  <div class="page">
+    <p class="lead">
+      I study how cancer cells change state, interact with their microenvironment and become aggressive or
+      metastatic, and I build the computational methods needed to see these processes in high-dimensional
+      molecular data.
+    </p>
+    {themes.map(({ id, title, text }) => (
+      <section>
+        <h2 class="rule" id={id}>{title}</h2>
+        <p class="large">{text}</p>
+      </section>
+    ))}
+    <p class="actions"><a class="button primary" href="/software/">See the software</a></p>
+  </div>
+</Base>

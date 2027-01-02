@@ -1,0 +1,54 @@
+---
+import artwork from "../../assets/latent-geometry/artwork/topology-banner.webp";
+import Tool from "../components/Tool.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  words={["Software"]}
+  description="Open-source tools I build or contribute to for biological data analysis."
+  image={artwork.src}
+>
+  <div class="page">
+    <p class="lead">Open-source tools I build or contribute to, in Rust, R, Python and Nextflow.</p>
+
+    <section>
+      <h2 class="rule" id="authored">Authored</h2>
+      <ul class="tool-list">
+        <Tool name="Scindere" url="https://github.com/Thokas99/scindere" tags={["Rust", "single-cell"]}>
+          Resource-aware splicing quantification for single-cell data: counts spliced, unspliced and ambiguous
+          molecules for RNA velocity analysis.
+        </Tool>
+        <Tool name="veryMADpy" url="https://github.com/Thokas99/veryMADpy" tags={["Python"]}>
+          Transparent MAD scaling and auditable QC flagging for omics metadata in Python and AnnData.
+        </Tool>
+        <Tool name="ComBat-refQL" url="https://github.com/Thokas99/ComBat-refQL" tags={["R", "bulk RNA-seq"]}>
+          Reference-batch correction for bulk RNA-seq counts, using quasi-likelihood models and empirical-Bayes
+          moderation.
+        </Tool>
+        <Tool
+          name="simple-nextflow-salmon"
+          url="https://github.com/Thokas99/simple-nextflow-salmon"
+          tags={["Nextflow", "RNA-seq"]}
+        >
+          A plug-and-play Nextflow pipeline for paired-end RNA-seq quantification with Salmon, tximport, FastQC and
+          MultiQC.
+        </Tool>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="rule" id="contributing">Contributing</h2>
+      <ul class="tool-list">
+        <Tool name="scbix" url="https://github.com/bixverse/scbix" tags={["Python", "contributor"]}>
+          AnnData APIs for key bixverse functions, bringing its Rust-accelerated methods to Python single-cell
+          workflows.
+        </Tool>
+        <Tool name="bixverse" url="https://github.com/bixverse" label="View the project" tags={["Rust", "contributor"]}>
+          Rust-accelerated tools for computational biology. I contribute to{" "}
+          <a href="https://github.com/bixverse/edge-rs">edge-rs</a>, Rust ports of edgeR, limma-voom and Nebula.
+        </Tool>
+      </ul>
+    </section>
+  </div>
+</Base>
