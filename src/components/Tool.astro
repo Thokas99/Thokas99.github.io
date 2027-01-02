@@ -5,18 +5,18 @@ interface Props {
   label?: string;
   /** The tool's documentation site. */
   docs?: string;
-  tags: string[];
+  language: string;
+  /** Someone else's project that Thomas contributes to. */
+  isContribution?: boolean;
 }
 
-const { name, url, label = "View on GitHub", docs, tags } = Astro.props;
+const { name, url, label = "GitHub", docs, language, isContribution } = Astro.props;
 ---
 
-<li class="tool">
+<li class:list={["tool", { contribution: isContribution }]}>
   <h3>{name}</h3>
-  <div>
-    <p><slot /></p>
-    <p class="tags">{tags.join(", ")}</p>
-  </div>
+  <p class="language">{language}{isContribution && ", contributor"}</p>
+  <p><slot /></p>
   <p class="tool-links">
     <a href={url} aria-label={`${label}: ${name}`}>{label}</a>
     {docs && <a href={docs} aria-label={`Documentation: ${name}`}>Documentation</a>}

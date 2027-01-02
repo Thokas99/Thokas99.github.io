@@ -1,6 +1,5 @@
 ---
 import Tool from "../components/Tool.astro";
-import Figure from "../components/Figure.astro";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -8,48 +7,48 @@ import Base from "../layouts/Base.astro";
   heading="Software"
   description="Open-source tools I build or contribute to for biological data analysis."
 >
-  <Figure name="lanes" />
   <div class="page">
     <h1>Software</h1>
-    <p class="lead">Open-source tools I build or contribute to, in Rust, R, Python, JavaScript and Nextflow.</p>
+    <p class="lead">Open-source tools I build or contribute to.</p>
 
-    <section>
-      <h2 id="authored">Authored</h2>
-      <ul class="tool-list">
-        <Tool name="Scindere" url="https://github.com/Thokas99/scindere" docs="https://thokas99.github.io/scindere/" tags={["Rust", "single-cell"]}>
-          Resource-aware splicing quantification for single-cell data: counts spliced, unspliced and ambiguous
-          molecules for RNA velocity analysis.
+    <section class="lane">
+      <h2 id="authored">Single-cell</h2>
+      <ul>
+        <Tool name="Scindere" url="https://github.com/Thokas99/scindere" docs="https://thokas99.github.io/scindere/" language="Rust">
+          Counts spliced, unspliced and ambiguous molecules for RNA velocity.
         </Tool>
-        <Tool name="ComBat-refQL" url="https://github.com/Thokas99/ComBat-refQL" docs="https://thokas99.github.io/ComBat-refQL/" tags={["R", "bulk RNA-seq"]}>
-          Reference-batch correction for bulk RNA-seq counts, using quasi-likelihood models and empirical-Bayes
-          moderation.
-        </Tool>
-        <Tool
-          name="simple-nextflow-salmon"
-          url="https://github.com/Thokas99/simple-nextflow-salmon"
-          docs="https://thokas99.github.io/simple-nextflow-salmon/"
-          tags={["Nextflow", "RNA-seq"]}
-        >
-          A plug-and-play Nextflow pipeline for paired-end RNA-seq quantification with Salmon, tximport, FastQC and
-          MultiQC.
-        </Tool>
-        <Tool name="Sashimi" url="https://github.com/Thokas99/Sashimi" tags={["JavaScript", "GNOME"]}>
-          A plugin that adds data previews to GNOME Sushi: select a table, BED, GFF or VCF file, press Space and
-          inspect its contents.
+        <Tool name="scbix" url="https://github.com/bixverse/scbix" docs="https://bixverse.github.io/scbix/" language="Python" isContribution>
+          Brings bixverse's Rust-accelerated methods to AnnData.
         </Tool>
       </ul>
     </section>
 
-    <section>
-      <h2 id="contributing">Contributing</h2>
-      <ul class="tool-list">
-        <Tool name="bixverse" url="https://bixverse.github.io/" label="View the project" tags={["Rust", "contributor"]}>
-          <a href="https://github.com/bixverse">Rust-accelerated tools</a> for computational biology. I contribute to{" "}
-          <a href="https://github.com/bixverse/edge-rs">edge-rs</a>, Rust ports of edgeR, limma-voom and Nebula.
+    <section class="lane">
+      <h2>RNA-seq</h2>
+      <ul>
+        <Tool
+          name="simple-nextflow-salmon"
+          url="https://github.com/Thokas99/simple-nextflow-salmon"
+          docs="https://thokas99.github.io/simple-nextflow-salmon/"
+          language="Nextflow"
+        >
+          Plug-and-play quantification with Salmon, tximport, FastQC and MultiQC.
         </Tool>
-        <Tool name="scbix" url="https://github.com/bixverse/scbix" docs="https://bixverse.github.io/scbix/" tags={["Python", "contributor"]}>
-          AnnData APIs for key bixverse functions, bringing its Rust-accelerated methods to Python single-cell
-          workflows.
+        <Tool name="ComBat-refQL" url="https://github.com/Thokas99/ComBat-refQL" docs="https://thokas99.github.io/ComBat-refQL/" language="R">
+          Reference-batch correction for counts, with quasi-likelihood models and empirical Bayes.
+        </Tool>
+        <Tool name="bixverse" url="https://bixverse.github.io/" label="Website" language="Rust" isContribution>
+          <a id="contributing" href="https://github.com/bixverse">Rust-accelerated tools</a> for computational biology. I work on{" "}
+          <a href="https://github.com/bixverse/edge-rs">edge-rs</a>: edgeR, limma-voom and Nebula in Rust.
+        </Tool>
+      </ul>
+    </section>
+
+    <section class="lane">
+      <h2>Desktop</h2>
+      <ul>
+        <Tool name="Sashimi" url="https://github.com/Thokas99/Sashimi" language="JavaScript">
+          Press Space on a table, BED, GFF or VCF file to see inside it, in GNOME.
         </Tool>
       </ul>
     </section>

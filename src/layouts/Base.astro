@@ -62,7 +62,7 @@ const schema = {
     <meta property="og:image" content={new URL("/og.png", Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Thomas Sirchi, computational biologist, above density curves and a fitted trend drawn in characters." />
+    <meta property="og:image:alt" content="Thomas Sirchi, computational biologist, with his portrait, above density curves and a fitted trend drawn in characters." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -85,7 +85,7 @@ const schema = {
       }
     </script>
   </head>
-  <body>
+  <body class={heading === name ? "home" : undefined}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="nav">
       <a class="brand" href="/" aria-label={`${name}, home`}>

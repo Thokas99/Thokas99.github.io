@@ -21,7 +21,7 @@ npm run build   # tests, type check and build into dist/
 
 - `src/pages/` – the pages and their text
 - `src/layouts/Base.astro` – head, navigation and footer of every page
-- `src/figures/` – the figures, computed live and drawn in characters: statistics (home), cell lineage (Research), parallel lanes (Software)
+- `src/figures/` – the figures, computed live and drawn in characters: statistics (home) and cell lineage (Research)
 - `assets/panorama.png` – an earlier artwork, a still banner for LinkedIn and GitHub
 - `src/scripts/` – plays the animation; the motion button
 - `src/styles/site.css` – Latent Geometry colours (dark only) and all styling
