@@ -166,6 +166,7 @@ footer a:hover { color: var(--ink); text-decoration-color: currentColor; }
   .js .panorama, .nav, footer, .page .actions { display: none; }
   .print-only { display: block; }
   @page { margin: 1.5cm; }
+  html { font-size: 80%; }
   main { padding: 0; }
   .page { padding: 0; }
   .page section { margin-top: 1.25rem; padding-top: 1rem; }
