@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { FIGURES } from "./figures.ts";
 import { CHARACTERS, type Figure } from "./grid.ts";
 import { branch, STATES } from "./lineage.ts";
-import { fit, predict } from "./statistics.ts";
+import { createStatistics, fit, predict } from "./statistics.ts";
 
 const [columns, rows] = [160, 40];
 const frame = (figure: Figure) => {
@@ -39,4 +39,10 @@ test("branches start together and end apart, inside the figure", () => {
   assert.ok(ends.every((y) => y > 0.02 && y < 0.98));
   const sorted = ends.toSorted((a, b) => a - b);
   assert.ok(sorted.slice(1).every((y, at) => y - sorted[at]! > 0.04));
+});
+
+test("the trend survives a pointer that only moves up and down", () => {
+  const figure = createStatistics();
+  for (let step = 0; step < 200; step++) figure.update(1 / 24, [0.5, (step % 10) / 10]);
+  assert.ok(frame(figure).includes("#"));
 });

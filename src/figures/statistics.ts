@@ -70,21 +70,17 @@ export const createStatistics = (random: () => number = Math.random): Figure => 
       }
       before = pointer;
       const target = fit(observations);
-      trend = trend.map((value, at) => value + (target[at]! - value) * (1 - Math.exp(-6 * seconds)));
+      if (target.every(Number.isFinite)) trend = trend.map((value, at) => value + (target[at]! - value) * (1 - Math.exp(-6 * seconds)));
     },
     draw(grid: Grid) {
       const { columns, rows, put } = grid;
       const floor = rows - 2;
       // the plot's floor goes back to the upper right
       const [back, aside] = [Math.round(rows * 0.3), Math.round(Math.min(columns * 0.06, rows * 0.5))];
-      for (let line = 0; line <= 5; line++) {
-        const row = floor - Math.round((back * line) / 5);
-        for (let column = Math.round((aside * line) / 5); column < columns; column += 3) put(column, row, ".", "faint");
-      }
       for (const [index, [middle, width, height, depth]] of DENSITIES.entries()) {
         const base = Math.round(floor - back * depth);
         const shift = 0.012 * Math.sin(time * 0.35 + index * 1.9);
-        const tall = height * (1 + 0.07 * Math.sin(time * 0.5 + index * 2.7)) * rows;
+        const tall = height * (1 + 0.07 * Math.sin(time * 0.5 + index * 2.7)) * Math.min(rows, columns * 0.3);
         const left = Math.round(aside * depth);
         const at = (column: number) => {
           const x = column / columns - middle - shift;

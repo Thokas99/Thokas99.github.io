@@ -36,7 +36,7 @@ export const createLineage = (random: () => number = Math.random): Figure => {
     draw({ columns, rows, put }) {
       const start = rows * 0.62;
       const place = (state: number, way: number, off: number) =>
-        [Math.floor(start + way * (columns - start - 2)), Math.floor((branch(state, way) + off * stray(way)) * rows)] as const;
+        [Math.floor(start + way * (columns - start)), Math.floor((branch(state, way) + off * stray(way)) * rows)] as const;
       for (const { state, way, off } of dots) {
         const [column, row] = place(state, way, off);
         put(column, row, Math.abs(off) < 0.3 ? ":" : ".", way < 0.16 ? "violet" : COLOUR[state]!);
@@ -49,10 +49,10 @@ export const createLineage = (random: () => number = Math.random): Figure => {
       const radius = rows * 0.24;
       for (let row = 0; row < rows; row++) {
         for (let column = 0; column < start + radius; column++) {
-          const distance = Math.hypot((column - start * 0.8) * 0.6, row - rows / 2) / radius;
+          const distance = Math.hypot(column * 0.6 - radius, row - rows / 2) / radius;
           if (distance > 1) continue;
           const grain = noise(column, row + Math.floor(time * 1.5 + noise(row, column) * 9));
-          if (distance > 0.87) put(column, row, "o", "violet");
+          if (distance > 1 - 1 / radius) put(column, row, "o", "violet");
           else if (distance < 0.58) put(column, row, grain > 0.66 ? "%" : grain > 0.3 ? "#" : "*", "violet");
           else put(column, row, grain > 0.7 ? "." : " ", "violet");
         }

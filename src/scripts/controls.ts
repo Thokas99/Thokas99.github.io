@@ -14,6 +14,11 @@ export function initControls(): void {
     show();
   });
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", ({ matches }) => {
+    try {
+      if (localStorage.getItem("motion")) return;
+    } catch {
+      // blocked storage holds no choice
+    }
     dataset.motion = matches ? "paused" : "playing";
     show();
   });

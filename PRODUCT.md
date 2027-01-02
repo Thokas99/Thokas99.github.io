@@ -16,7 +16,7 @@ Personal academic site of Thomas Sirchi, a computational biologist (cancer genom
 Research-first: the primary action is reading the research, then the software and the CV. Voice is plain, technical, reproducibility-minded.
 
 ## Operating Context
-Static Astro site with ascii.rest, the same stack as the bixverse site, deployed on GitHub Pages. Pages: home, Research, Software, CV (PDF at /assets/files/Thomas_Sirchi_CV.pdf). There is no theme; everything is in `src/`.
+A static Astro site, deployed on GitHub Pages; the figures are drawn on a canvas as characters by `src/figures/`. Pages: home, Research, Software, CV (PDF at /assets/files/Thomas_Sirchi_CV.pdf). There is no theme; everything is in `src/`.
 
 ## Capabilities and Constraints
 Software page lists six open-source tools (Rust, R, Python, JavaScript, Nextflow) with GitHub links. Keep every existing link, the CV PDF, and the copy as written unless a rule names it.

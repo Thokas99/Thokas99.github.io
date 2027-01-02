@@ -2,8 +2,9 @@
 
 Source for my personal website: **https://thokas99.github.io**
 
-Built with [Astro](https://astro.build) and [ascii.rest](https://ascii.rest), like the
-[bixverse site](https://github.com/bixverse/bixverse.github.io), and deployed to GitHub
+A static [Astro](https://astro.build) site, like the
+[bixverse site](https://github.com/bixverse/bixverse.github.io), with figures drawn on a
+canvas as characters by `src/figures/`, and deployed to GitHub
 Pages by `.github/workflows/deploy.yml`.
 
 ## Local preview
