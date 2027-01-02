@@ -42,7 +42,7 @@ const themes = [
       molecular data.
     </p>
     {themes.map(({ id, title, mark, text }) => (
-      <section class={mark}>
+      <section class={`theme ${mark}`}>
         <h2 id={id}>{title}</h2>
         <p class="large">{text}</p>
       </section>

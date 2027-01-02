@@ -24,6 +24,6 @@ npm run build   # tests, type check and build into dist/
 - `assets/panorama.png` – the same artwork as a still banner for LinkedIn and GitHub
 - `src/scripts/` – plays the animation; the motion button
 - `src/styles/site.css` – Latent Geometry colours (dark only) and all styling
-- `public/` – favicons, web manifest, `sitemap.xml` (add new pages by hand), CV files, the link preview `og.png`, and the fonts Inter and JetBrains Mono (both SIL OFL 1.1)
+- `public/` – favicons, web manifest, `sitemap.xml` (add new pages by hand), CV files, the link preview `og.png`, and the fonts Archivo and JetBrains Mono (both SIL OFL 1.1)
 - `assets/latent-geometry/` – original identity assets and brief
 - `archive/artwork/` – retired banners, not published
