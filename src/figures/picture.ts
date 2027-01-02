@@ -40,6 +40,9 @@ export const createPicture = ({ focus, sway, edge, turn, travellers }: Options) 
     weights[at] = light / 235;
     if (light > 12) colours[at] = nearest[(((r / light) * 14.5) << 8) | (((g / light) * 14.5) << 4) | ((b / light) * 14.5)]!;
   }
+  /** Where each square of 7 pixels is in its glimmer. */
+  const phases = new Float32Array(width * height).map((_, at) => noise(Math.floor((at % width) / 7), Math.floor(at / width / 7)) * 6.3);
+  const beams = new Float32Array(width);
   let time = 0;
   let pointer: readonly [number, number] | undefined;
 
@@ -55,6 +58,8 @@ export const createPicture = ({ focus, sway, edge, turn, travellers }: Options) 
       const [left, top] = [(width - columns * step) * focus, (height - rows * rise) / 2];
       const angle = turn ? time * turn.speed : 0;
       const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+
+      beams.forEach((_, x) => (beams[x] = 0.3 * Math.max(0, Math.sin(x * 0.012 - time * 0.9)) ** 6));
 
       for (let row = 0; row < rows; row++) {
         for (let column = 0; column < columns; column++) {
@@ -86,9 +91,10 @@ export const createPicture = ({ focus, sway, edge, turn, travellers }: Options) 
           }
           const weight = most / 2 + sum / 8;
           if (weight < 0.09) continue;
-          // a slow wave of light crosses the picture
-          const wave = 0.12 * Math.sin(x * 0.03 - time * 1.4);
-          put(column, row, SHADES.charAt(Math.min(9, Math.max(1, 1 + Math.floor((weight + wave) * 9)))), NAMES[colours[heaviest]!]!);
+          // a slow beam of light crosses the picture, and each cell or square glimmers in its own time
+          const beam = beams[px]!;
+          const glimmer = 0.2 * Math.sin(time * 1.6 + phases[py * width + px]!) - 0.1;
+          put(column, row, SHADES.charAt(Math.min(9, Math.max(1, 1 + Math.floor((weight + beam + glimmer) * 9)))), NAMES[colours[heaviest]!]!);
         }
       }
 

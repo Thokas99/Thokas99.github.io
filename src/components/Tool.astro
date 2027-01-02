@@ -15,7 +15,7 @@ const { name, url, label = "GitHub", docs, language, isContribution } = Astro.pr
 
 <li class:list={["tool", { contribution: isContribution }]}>
   <h3>{name}</h3>
-  <p class="language">{language}{isContribution && ", contributor"}</p>
+  <p class="language">{language}</p>
   <p><slot /></p>
   <p class="tool-links">
     <a href={url} aria-label={`${label}: ${name}`}>{label}</a>
