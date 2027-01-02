@@ -9,13 +9,13 @@ interface Props {
   /** The page's name; the site's is added to it. */
   heading: string;
   description: string;
-  /** Load the font of the panorama early, on pages that have it. */
-  hasMotion?: boolean;
+  /** The page has the panorama: load its font early. */
+  hasPanorama?: boolean;
   /** Keep the page out of search results. */
   isHidden?: boolean;
 }
 
-const { heading, description, hasMotion, isHidden } = Astro.props;
+const { heading, description, hasPanorama, isHidden } = Astro.props;
 const here = Astro.url.pathname;
 const name = "Thomas Sirchi";
 const title = heading === name ? `${name} · Computational biologist` : `${heading} · ${name}`;
@@ -72,7 +72,7 @@ const schema = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
-    {hasMotion && <link rel="preload" href="/fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />}
+    {hasPanorama && <link rel="preload" href="/fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
     <!-- Before paint, so the button and animation start right: still if the visitor prefers reduced motion. -->
     <script is:inline>
@@ -100,6 +100,12 @@ const schema = {
           <a href={href} aria-current={here === href ? "page" : undefined}>{label}</a>
         ))}
       </nav>
+      <button class="motion" type="button" aria-label="Pause motion" aria-pressed="false" data-motion-toggle>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor">
+          <path class="i-pause" d="M6 4.5h3v11H6zM11 4.5h3v11h-3z"></path>
+          <path class="i-play" d="M7 4.5l8.5 5.5L7 15.5z"></path>
+        </svg>
+      </button>
     </header>
 
     <main id="main" tabindex="-1">
@@ -116,10 +122,12 @@ const schema = {
     </footer>
 
     <script>
+      import { initArt } from "../scripts/art-player.ts";
       import { initControls } from "../scripts/controls.ts";
       import { initPanorama } from "../scripts/panorama-player.ts";
 
       initControls();
+      initArt();
       initPanorama();
     </script>
   </body>

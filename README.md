@@ -20,7 +20,8 @@ npm run build   # tests, type check and build into dist/
 
 - `src/pages/` – the pages and their text
 - `src/layouts/Base.astro` – head, navigation and footer of every page
-- `src/art/` – the panorama on the home page, from tissue to Rust code, in characters and dots
+- `src/art/` – the panorama behind the home page, from tissue to Rust code; scrolling travels along it
+- `src/ascii/` – the macrophage that lives in it, and the animation beside the title of each inner page
 - `assets/panorama.png` – the same artwork as a still banner for LinkedIn and GitHub
 - `src/scripts/` – plays the animation; the motion button
 - `src/styles/site.css` – Latent Geometry colours (dark only) and all styling

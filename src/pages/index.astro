@@ -27,10 +27,16 @@ const areas = [
 <Base
   heading="Thomas Sirchi"
   description="Computational biologist working on cancer genomics, single-cell and multi-omics data."
-  hasMotion
+  hasPanorama
 >
-  <div class="intro">
+  <Panorama />
+  <div class="intro stop">
     <h1>Thomas Sirchi</h1>
+    <p class="role">
+      Computational biologist. PhD researcher in the{" "}
+      <a href="https://cemlab-ulb-ijb.github.io/">Cancer Ecosystems and Metastasis Lab</a>, Université libre de
+      Bruxelles and Institut Jules Bordet.
+    </p>
     <p class="lead">
       I use high-dimensional molecular data to study how tumour cells change state, interact with their
       microenvironment and respond to treatment.
@@ -39,24 +45,24 @@ const areas = [
       <a class="button primary" href="/research/">Read the research</a>
       <a class="button" href="/software/">Software</a>
       <a class="button" href="/cv/">CV</a>
+      <a class="button" href="mailto:thomasirchi@gmail.com">Email</a>
     </p>
   </div>
-  <Panorama />
 
-  <section class="about">
+  <section class="about stop">
     <p class="summary">
       My work combines transcriptomics, single-cell biology, multi-omics integration, statistics and machine
       learning, mostly in lung cancer and haematological malignancies. I care about analyses that are reproducible
       and lead to results a biologist can act on.
     </p>
     <p class="focus">Current focus: tumour heterogeneity, cell-state plasticity and metastatic progression.</p>
-    <ul class="areas">
-      {areas.map(({ title, mark, href, text }) => (
-        <li class={mark}>
-          <h2><a href={href}>{title}</a></h2>
-          <p>{text}</p>
-        </li>
-      ))}
-    </ul>
   </section>
+  <ul class="areas stop">
+    {areas.map(({ title, mark, href, text }) => (
+      <li class={mark}>
+        <h2><a href={href}>{title}</a></h2>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
 </Base>
