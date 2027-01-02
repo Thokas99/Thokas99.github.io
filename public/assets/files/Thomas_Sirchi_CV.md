@@ -60,7 +60,7 @@ Computational biologist with experience in single-cell and multi-omics analysis 
 
 ## Technical skills
 
-- Programming: Python, R, Bash, Nextflow
+- Programming: Python, R, Rust, Bash, Nextflow
 - Frameworks: Seurat, Scanpy, tidyverse, DESeq2, scikit-learn, PyTorch
 - Domains: scRNA-seq, bulk RNA-seq, miRNA-seq, multi-omics integration, ML, statistical modelling, HPC workflows
 
