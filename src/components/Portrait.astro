@@ -1,8 +1,0 @@
----
-/** Decoration only. The first frame is drawn at build time; src/scripts/hero-player.ts plays on from it. */
-import { snapshot } from "ascii.rest/kit";
-
-import { createHero } from "../ascii/hero.ts";
----
-
-<div class="portrait" aria-hidden="true"><pre data-hero>{snapshot(createHero(false), 0).text}</pre></div>

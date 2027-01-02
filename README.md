@@ -20,9 +20,9 @@ npm run build   # tests, type check and build into dist/
 
 - `src/pages/` – the pages and their text
 - `src/layouts/Base.astro` – head, navigation and footer of every page
-- `src/ascii/` – the ASCII portrait on the home page, dissolving into `ACGT`
-- `src/scripts/` – plays the portrait; motion and theme buttons
-- `src/styles/site.css` – Latent Geometry colours and all styling
+- `src/ascii/` – the bioinformatics ASCII animation on the home page: a turning DNA double helix
+- `src/scripts/` – plays the animation; the motion button
+- `src/styles/site.css` – Latent Geometry colours (dark only) and all styling
 - `public/` – favicons, web manifest, `sitemap.xml` (add new pages by hand), CV files, and JetBrains Mono (SIL OFL 1.1)
 - `assets/latent-geometry/` – original identity assets and brief; the banners are the link previews
 - `archive/artwork/` – retired banners, not published

@@ -1,26 +1,16 @@
-/** The motion and theme buttons. Their state is set before first paint in Base.astro. */
-const root = document.documentElement;
-
-function store(key: string, value: string): void {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // storage can be blocked; the choice then lasts for this page only
-  }
-}
-
+/** The motion button. Its state is set before first paint in Base.astro. */
 export function initControls(): void {
-  const motion = document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
-  const theme = document.querySelector<HTMLButtonElement>("[data-theme-toggle]")!;
-  const showMotion = () => motion?.setAttribute("aria-pressed", String(root.dataset.motion === "paused"));
-  showMotion();
-  motion?.addEventListener("click", () => {
-    root.dataset.motion = root.dataset.motion === "paused" ? "playing" : "paused";
-    store("motion", root.dataset.motion);
-    showMotion();
-  });
-  theme.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-    store("appearance", root.dataset.theme);
+  const { dataset } = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
+  const show = () => button?.setAttribute("aria-pressed", String(dataset.motion === "paused"));
+  show();
+  button?.addEventListener("click", () => {
+    dataset.motion = dataset.motion === "paused" ? "playing" : "paused";
+    try {
+      localStorage.setItem("motion", dataset.motion);
+    } catch {
+      // storage can be blocked; the choice then lasts for this page only
+    }
+    show();
   });
 }

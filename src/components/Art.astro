@@ -1,0 +1,14 @@
+---
+/** Decoration only. The first frame is drawn at build time; src/scripts/art-player.ts plays on from it. */
+import { snapshot } from "ascii.rest/kit";
+
+import { PIECES } from "../ascii/pieces.ts";
+
+interface Props {
+  name: keyof typeof PIECES;
+}
+
+const { name } = Astro.props;
+---
+
+<div class="art" aria-hidden="true"><pre data-art={name}>{snapshot(PIECES[name], 0).text}</pre></div>
