@@ -1,9 +1,18 @@
 /** Draws the page's figure as a grid of characters, and plays it while it is in sight and motion is on. */
 import { FIGURES } from "../figures/figures.ts";
-import { CHARACTERS, type Colour, COLOURS, type Grid, type Pointer } from "../figures/grid.ts";
+import { CHARACTERS, type Colour, COLOURS, type Grid, type Pixels, type Pointer } from "../figures/grid.ts";
 
 /** Milliseconds per frame; fewer frames on phones, to spare the battery. */
-const FRAME = 1000 / (matchMedia("(max-width: 48rem)").matches ? 12 : 24);
+const FRAME = 1000 / (matchMedia("(max-width: 48rem)").matches ? 12 : 15);
+
+const readPixels = async (source: string): Promise<Pixels> => {
+  const image = new Image();
+  image.src = source;
+  await image.decode();
+  const pen = new OffscreenCanvas(image.width, image.height).getContext("2d")!;
+  pen.drawImage(image, 0, 0);
+  return pen.getImageData(0, 0, image.width, image.height);
+};
 
 export async function initFigure(): Promise<void> {
   const canvas = document.querySelector<HTMLCanvasElement>("[data-figure]");
@@ -12,7 +21,7 @@ export async function initFigure(): Promise<void> {
   const { dataset } = document.documentElement;
   await document.fonts.load('10px "JetBrains Mono"').catch(() => {});
 
-  const figure = FIGURES[canvas.dataset.figure as keyof typeof FIGURES]();
+  const figure = FIGURES[canvas.dataset.figure as keyof typeof FIGURES](await readPixels(canvas.dataset.source!));
   const names = Object.keys(COLOURS) as Colour[];
   const glyphs = document.createElement("canvas");
   let [wide, high] = [0, 0];
@@ -62,7 +71,7 @@ export async function initFigure(): Promise<void> {
     const density = Math.min(2, devicePixelRatio);
     canvas.width = Math.round(canvas.clientWidth * density);
     canvas.height = Math.round(canvas.clientHeight * density);
-    high = Math.round((innerWidth < 768 ? 8 : 10) * density);
+    high = Math.round((innerWidth < 768 ? 5 : 7) * density);
     wide = Math.round(high * 0.6);
     grid.columns = Math.ceil(canvas.width / wide);
     grid.rows = Math.floor(canvas.height / high);

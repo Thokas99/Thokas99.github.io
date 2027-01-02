@@ -66,10 +66,10 @@ li::marker { color: var(--outline); }
 .motion:hover { background: var(--hover); color: var(--ink); }
 [aria-pressed="false"] .i-play, [aria-pressed="true"] .i-pause { display: none; }
 
-/* the figure starts at the text's margin and runs off the right of the window; it needs scripting to be drawn */
+/* the figure runs from edge to edge of the window; it needs scripting to be drawn */
 .figure { display: none; }
-.js .figure { display: block; width: calc(50% + 50vw); height: clamp(18rem, 100svh - 35rem, 44rem); touch-action: pan-y; }
-.js .figure.lineage { height: 15rem; margin-top: 2rem; }
+.js .figure { display: block; width: 100vw; height: clamp(18rem, 100svh - 35rem, 44rem); margin-left: calc(50% - 50vw); touch-action: pan-y; }
+.js .page + .figure { height: clamp(12rem, 24.5vw, 40rem); margin-top: 3rem; }
 html:not(:has(.figure, .lane)) .motion { display: none; }
 
 /* text: titles in a narrow column, what they name beside them */
@@ -177,7 +177,6 @@ footer a:hover { color: var(--ink); text-decoration-color: currentColor; }
   .intro .primary { flex: 1 0 100%; }
   .intro .button { flex-grow: 1; }
   .js .figure { height: 15rem; }
-  .js .figure.lineage { height: 10rem; }
   .lead { font-size: 1rem; }
   .entry, .theme { grid-template-columns: minmax(0, 1fr); }
   .tool::after { display: none; }
