@@ -1,22 +1,27 @@
 /** RNA velocity: streamlines over an embedding of cells that differentiate from one root into three fates. Decoration, not data. */
-import { clamp, lerp, mod, piece, random } from "ascii.rest/kit";
+import { lerp, mod, piece, random } from "ascii.rest/kit";
 
+import { curve } from "./curve.ts";
 import { CELL, COLUMNS, FPS, ROWS } from "./grid.ts";
 
 type Point = readonly [x: number, y: number];
 
-const STEM: readonly Point[] = [[12, 67], [14, 53], [24, 43], [36, 40]];
+const ROOT: Point = [33, 11];
+const TRUNK: Point = [35, 24];
 /** The path from the root to each fate. */
 const PATHS: readonly (readonly Point[])[] = [
-  [...STEM, [41, 29], [33, 17], [15, 11]],
-  [...STEM, [50, 36], [60, 25], [60, 9]],
-  [...STEM, [50, 46], [59, 57], [52, 71]],
+  [ROOT, TRUNK, [29, 37], [15, 43], [11, 62]],
+  [ROOT, TRUNK, [37, 39], [36, 54], [37, 69]],
+  [ROOT, TRUNK, [43, 35], [57, 39], [61, 56]],
 ];
+/** What the cells of the root and of each fate are drawn with. */
+const KINDS = ["o", "%", "x", "+"];
+const CLUSTER = 700;
 /** Half the width of the embedding: at the root and the fates, and half way between them. */
 const ENDS = 9;
 const MIDDLE = 7;
 /** The distance streamlines keep from each other, and the least they may come to as they converge. */
-const GAP = 2.6;
+const GAP = 3;
 const CLOSEST = 1.5;
 const SHORTEST = 9;
 const STEP = 0.5;
@@ -25,18 +30,13 @@ const CUTS = 40;
 const ARROW_GAP = 9;
 const CELLS = 1500;
 /** The bright head of a streamline and its tail. */
-const COMET = "@@@@OOoo";
+const COMET = "@@@@@@**";
 const SPEED = 7;
 
-/** A point `way` along a smooth curve through the points, from 0 to 1. */
-const along = (points: readonly Point[], way: number): Point => {
-  const at = Math.min(way * (points.length - 1), points.length - 1.0001);
-  const index = Math.floor(at);
-  const part = at - index;
-  const [a, b, c, d] = [-1, 0, 1, 2].map((step) => points[clamp(index + step, 0, points.length - 1)]!) as [Point, Point, Point, Point];
-  const axis = (k: 0 | 1) =>
-    b[k] + 0.5 * part * (c[k] - a[k] + part * (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k] + part * (3 * (b[k] - c[k]) + d[k] - a[k])));
-  return [axis(0), axis(1)];
+/** A point `way` along a path, from 0 to 1. */
+const along = (path: readonly Point[], way: number) => {
+  const at = way * (path.length - 1);
+  return curve(path, Math.floor(at), at % 1);
 };
 /** Every path as short steps, each with its heading. */
 const steps = PATHS.flatMap((path) =>
@@ -88,11 +88,19 @@ for (const seed of places) {
   const stream = [...follow(-1).reverse(), ...follow(1).slice(1)];
   if (stream.length * STEP >= SHORTEST) streams.push(stream);
 }
-/** The cells the flow runs over, clear of its lines. */
-const cells = places.filter((place) => isClear(place, 1));
+const ends = [ROOT, ...PATHS.map((path) => path.at(-1)!)];
+/** The cells the flow runs over, clear of its lines: crowds at the root and the fates, and single ones on the way. */
+const cells = [
+  ...places.filter((place) => isClear(place, 1)).map((place) => ({ place, kind: "." })),
+  ...ends.flatMap(([x, y], end) =>
+    Array.from({ length: CLUSTER }, (): Point => [x + rnd.normal(0, 3.2), y + rnd.normal(0, 3.2)])
+      .filter((place) => isClear(place, 0.6))
+      .map((place) => ({ place, kind: KINDS[end]! })),
+  ),
+];
 
 export const velocity = piece({ name: "velocity", cols: COLUMNS, rows: ROWS, fps: FPS }, (time, surface) => {
-  for (const [x, y] of cells) surface.set(x / CELL, y, ".");
+  for (const { place: [x, y], kind } of cells) surface.set(x / CELL, y, kind);
   streams.forEach((stream, index) => {
     const put = (at: number, character: string) => surface.set(stream[at]![0] / CELL, stream[at]![1], character);
     const turn = (at: number) => {

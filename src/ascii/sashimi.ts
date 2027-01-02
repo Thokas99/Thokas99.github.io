@@ -20,8 +20,6 @@ const JUNCTIONS = [
   { from: 1, to: 3, use: "without" },
   { from: 3, to: 4, use: "all" },
 ] as const;
-/** Reads over each junction that every transcript uses. */
-const READS = 96;
 /** The row the coverage stands on, and its height where all transcripts are read. */
 const BASE = 54;
 const HEIGHT = 28;
@@ -57,7 +55,8 @@ export const sashimi = piece({ name: "sashimi", cols: COLUMNS, rows: ROWS, fps: 
     // it starts and ends right above the coverage, on the last and the first column of the exons it joins
     const [left, right] = [EXONS[from]![1] - 1, EXONS[to]![0]];
     const [start, end] = [top(from, left) - 1, top(to, right) - 1];
-    const rise = use === "without" ? 21 : use === "with" ? 7 : 13;
+    // steeper joins rise further, so they still bend over the higher end
+    const rise = (use === "without" ? 23 : use === "all" ? 13 : 5) + 0.6 * Math.abs(start - end);
     const rowAt = (column: number) => {
       const way = (column - left) / (right - left);
       return Math.round(lerp(start, end, way) - rise * (1 - (2 * way - 1) ** 2) ** 0.6);
@@ -67,8 +66,6 @@ export const sashimi = piece({ name: "sashimi", cols: COLUMNS, rows: ROWS, fps: 
       const [row, before] = [rowAt(column), rowAt(Math.max(left, column - 1))];
       for (let line = Math.min(row, before); line <= Math.max(row, before); line++) surface.set(column, line, character);
     }
-    const middle = Math.floor((left + right) / 2);
-    surface.write(middle - 2, rowAt(middle), ` ${Math.round(READS * share)} `);
   }
 
   MODELS.forEach((row, model) => {
