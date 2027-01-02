@@ -9,15 +9,13 @@ interface Props {
 }
 
 const { name, url, label = "View on GitHub", docs, tags } = Astro.props;
-/** Tags that have a colour in the panorama. */
-const marks: Record<string, string> = { Rust: "rust", "single-cell": "cell" };
 ---
 
 <li class="tool">
   <h3>{name}</h3>
   <div>
     <p><slot /></p>
-    <ul class="tags">{tags.map((tag) => <li class={marks[tag]}>{tag}</li>)}</ul>
+    <p class="tags">{tags.join(", ")}</p>
   </div>
   <p class="tool-links">
     <a href={url} aria-label={`${label}: ${name}`}>{label}</a>

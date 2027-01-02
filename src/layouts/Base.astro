@@ -9,13 +9,11 @@ interface Props {
   /** The page's name; the site's is added to it. */
   heading: string;
   description: string;
-  /** The page has the panorama: load its font early. */
-  hasPanorama?: boolean;
   /** Keep the page out of search results. */
   isHidden?: boolean;
 }
 
-const { heading, description, hasPanorama, isHidden } = Astro.props;
+const { heading, description, isHidden } = Astro.props;
 const here = Astro.url.pathname;
 const name = "Thomas Sirchi";
 const title = heading === name ? `${name} · Computational biologist` : `${heading} · ${name}`;
@@ -64,15 +62,14 @@ const schema = {
     <meta property="og:image" content={new URL("/og.png", Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Thomas Sirchi, above a panorama of dots and characters that turns from tissue into single cells, statistics, a network and code." />
+    <meta property="og:image:alt" content="Thomas Sirchi, computational biologist, above density curves and a fitted trend drawn in characters." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
-    {hasPanorama && <link rel="preload" href="/fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />}
+    <link rel="preload" href="/fonts/jetbrains-mono-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
     <!-- Before paint, so the button and animation start right: still if the visitor prefers reduced motion. -->
     <script is:inline>
@@ -122,13 +119,11 @@ const schema = {
     </footer>
 
     <script>
-      import { initArt } from "../scripts/art-player.ts";
       import { initControls } from "../scripts/controls.ts";
-      import { initPanorama } from "../scripts/panorama-player.ts";
+      import { initFigure } from "../scripts/figure-player.ts";
 
       initControls();
-      initArt();
-      initPanorama();
+      initFigure();
     </script>
   </body>
 </html>

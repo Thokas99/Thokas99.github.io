@@ -20,11 +20,10 @@ npm run build   # tests, type check and build into dist/
 
 - `src/pages/` – the pages and their text
 - `src/layouts/Base.astro` – head, navigation and footer of every page
-- `src/art/` – the panorama behind the home page, from tissue to Rust code; scrolling travels along it
-- `src/ascii/` – the macrophage that lives in it, and the animation beside the title of each inner page
-- `assets/panorama.png` – the same artwork as a still banner for LinkedIn and GitHub
+- `src/figures/` – the figures, computed live and drawn in characters: statistics (home), cell lineage (Research), parallel lanes (Software)
+- `assets/panorama.png` – an earlier artwork, a still banner for LinkedIn and GitHub
 - `src/scripts/` – plays the animation; the motion button
 - `src/styles/site.css` – Latent Geometry colours (dark only) and all styling
-- `public/` – favicons, web manifest, `sitemap.xml` (add new pages by hand), CV files, the link preview `og.png`, and the fonts Archivo and JetBrains Mono (both SIL OFL 1.1)
+- `public/` – favicons, web manifest, `sitemap.xml` (add new pages by hand), CV files, the link preview `og.png`, and the font JetBrains Mono (SIL OFL 1.1)
 - `assets/latent-geometry/` – original identity assets and brief
 - `archive/artwork/` – retired banners, not published

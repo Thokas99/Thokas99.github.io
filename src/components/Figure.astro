@@ -1,0 +1,12 @@
+---
+/** Decoration only: src/scripts/figure-player.ts draws it. */
+import type { FIGURES } from "../figures/figures.ts";
+
+interface Props {
+  name: keyof typeof FIGURES;
+}
+
+const { name } = Astro.props;
+---
+
+<canvas class={`figure ${name}`} data-figure={name} aria-hidden="true"></canvas>
