@@ -1,0 +1,19 @@
+---
+/** One row of the CV: when, what, where, and details. */
+interface Props {
+  when: string;
+  title: string;
+  where?: string;
+}
+
+const { when, title, where } = Astro.props;
+---
+
+<li class="entry">
+  <p class="when">{when}</p>
+  <div>
+    <h3>{title}</h3>
+    {where && <p class="where">{where}</p>}
+    <slot />
+  </div>
+</li>

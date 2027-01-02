@@ -1,0 +1,24 @@
+---
+interface Props {
+  name: string;
+  url: string;
+  label?: string;
+  /** The tool's documentation site. */
+  docs?: string;
+  tags: string[];
+}
+
+const { name, url, label = "View on GitHub", docs, tags } = Astro.props;
+---
+
+<li class="tool">
+  <h3>{name}</h3>
+  <div>
+    <p><slot /></p>
+    <p class="tags">{tags.join(", ")}</p>
+  </div>
+  <p class="tool-links">
+    <a href={url} aria-label={`${label}: ${name}`}>{label}</a>
+    {docs && <a href={docs} aria-label={`Documentation: ${name}`}>Documentation</a>}
+  </p>
+</li>

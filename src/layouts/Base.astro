@@ -1,0 +1,129 @@
+---
+/** The frame of every page: head, navigation and footer. */
+import "../styles/site.css";
+import { Image } from "astro:assets";
+
+import portrait from "../assets/profile.jpg";
+
+interface Props {
+  /** The page's name; the site's is added to it. */
+  heading: string;
+  description: string;
+  /** Keep the page out of search results. */
+  isHidden?: boolean;
+}
+
+const { heading, description, isHidden } = Astro.props;
+const here = Astro.url.pathname;
+const name = "Thomas Sirchi";
+const title = heading === name ? `${name} · Computational biologist` : `${heading} · ${name}`;
+const canonical = new URL(here, Astro.site);
+const pages = [
+  { href: "/research/", label: "Research" },
+  { href: "/software/", label: "Software" },
+  { href: "/cv/", label: "CV" },
+];
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": Astro.site,
+  name,
+  description: "Computational biologist working on cancer genomics, single-cell and multi-omics data.",
+  inLanguage: "en",
+  url: Astro.site,
+  publisher: {
+    "@type": "Person",
+    name,
+    url: Astro.site,
+    jobTitle: "PhD researcher",
+    affiliation: { "@type": "CollegeOrUniversity", name: "Université libre de Bruxelles" },
+    sameAs: ["https://orcid.org/0009-0002-7573-8766", "https://github.com/Thokas99"],
+  },
+};
+---
+
+<!doctype html>
+<html lang="en" data-motion="paused">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1117" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={name} />
+    {isHidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link href="https://orcid.org/0009-0002-7573-8766" rel="me" />
+    <link href="https://github.com/Thokas99" rel="me" />
+    {!isHidden && <meta property="og:url" content={canonical} />}
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Thomas Sirchi, computational biologist, above density curves and a fitted trend drawn in characters." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/jetbrains-mono-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+    <!-- Before paint, so the button and animation start right: still if the visitor prefers reduced motion. -->
+    <script is:inline>
+      {
+        const root = document.documentElement;
+        let motion;
+        try {
+          motion = localStorage.getItem("motion");
+        } catch {}
+        motion ||= matchMedia("(prefers-reduced-motion: reduce)").matches ? "paused" : "playing";
+        root.dataset.motion = motion === "paused" ? "paused" : "playing";
+        root.classList.add("js");
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <a class="brand" href="/" aria-label={`${name}, home`}>
+        <Image src={portrait} alt="" width={40} height={40} densities={[1, 2, 3]} loading="eager" />
+        <span>{name}</span>
+      </a>
+      <button class="motion" type="button" aria-label="Pause motion" aria-pressed="false" data-motion-toggle>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor">
+          <path class="i-pause" d="M6 4.5h3v11H6zM11 4.5h3v11h-3z"></path>
+          <path class="i-play" d="M7 4.5l8.5 5.5L7 15.5z"></path>
+        </svg>
+      </button>
+      <nav aria-label="Site">
+        {pages.map(({ href, label }) => (
+          <a href={href} aria-current={here === href ? "page" : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer>
+      <nav aria-label="Contact">
+        <a href="mailto:thomasirchi@gmail.com">Email</a>
+        <a href="https://orcid.org/0009-0002-7573-8766">ORCID</a>
+        <a href="https://github.com/Thokas99">GitHub</a>
+      </nav>
+      <p>© Thomas Sirchi</p>
+    </footer>
+
+    <script>
+      import { initControls } from "../scripts/controls.ts";
+      import { initFigure } from "../scripts/figure-player.ts";
+
+      initControls();
+      initFigure();
+    </script>
+  </body>
+</html>

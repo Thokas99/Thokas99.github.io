@@ -1,0 +1,71 @@
+---
+import Figure from "../components/Figure.astro";
+import Base from "../layouts/Base.astro";
+
+const areas = [
+  {
+    title: "Cancer ecosystems",
+    href: "/research/#cancer-ecosystems-and-metastasis",
+    text: "Tumour heterogeneity, cell-state transitions, metastasis, treatment response and the tumour microenvironment.",
+  },
+  {
+    title: "Single-cell & spatial omics",
+    href: "/research/#single-cell-and-spatial-multi-omics",
+    text: "Single-cell and spatial transcriptomics, integrated with genomic and epigenomic data.",
+  },
+  {
+    title: "Methods",
+    href: "/research/#methods",
+    text: "Statistical genomics, machine learning, quality control, batch correction and reproducible workflows.",
+  },
+];
+---
+
+<Base
+  heading="Thomas Sirchi"
+  description="Computational biologist working on cancer genomics, single-cell and multi-omics data."
+>
+  <div class="intro">
+    <h1>Thomas Sirchi</h1>
+    <div>
+      <p class="role">
+        Computational biologist. PhD researcher in the{" "}
+        <a href="https://cemlab-ulb-ijb.github.io/">Cancer Ecosystems and Metastasis Lab</a>, Université libre de
+        Bruxelles and Institut Jules Bordet.
+      </p>
+      <p>
+        I use high-dimensional molecular data to study how tumour cells change state, interact with their
+        microenvironment and respond to treatment.
+      </p>
+      <p class="actions">
+        <a class="button primary" href="/research/">Read the research</a>
+        <a class="button" href="/software/">Software</a>
+        <a class="button" href="/cv/">CV</a>
+        <a class="button" href="mailto:thomasirchi@gmail.com">Email</a>
+      </p>
+    </div>
+  </div>
+  <Figure name="statistics" />
+  <p class="caption">
+    Simulated densities, and a cubic trend fitted live in your browser. <span class="live">Move over the plot to add observations and
+    change the fit.</span>
+  </p>
+
+  <section class="theme">
+    <h2>About</h2>
+    <div>
+      <p>
+        My work combines transcriptomics, single-cell biology, multi-omics integration, statistics and machine
+        learning, mostly in lung cancer and haematological malignancies. I care about analyses that are reproducible
+        and lead to results a biologist can act on.
+      </p>
+      <p>Current focus: tumour heterogeneity, cell-state plasticity and metastatic progression.</p>
+    </div>
+  </section>
+  {areas.map(({ title, href, text }) => (
+    <section class="theme">
+      <h2><a href={href}>{title}</a></h2>
+      <p>{text}</p>
+    </section>
+  ))}
+</Base>

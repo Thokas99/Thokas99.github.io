@@ -2,6 +2,6 @@
 .gitnexus/
 AGENTS.md
 CLAUDE.md
-public/
-resources/_gen/
-.hugo_build.lock
+node_modules/
+dist/
+.astro/

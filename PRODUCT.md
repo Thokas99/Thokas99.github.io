@@ -16,13 +16,13 @@ Personal academic site of Thomas Sirchi, a computational biologist (cancer genom
 Research-first: the primary action is reading the research, then the software and the CV. Voice is plain, technical, reproducibility-minded.
 
 ## Operating Context
-Static Hugo site on the Blowfish theme (git submodule), deployed on GitHub Pages. Pages: home, Research, Software, CV (PDF at /assets/files/Thomas_Sirchi_CV.pdf). Theme is not edited; overrides live in the site's `assets/`, `layouts/` and `config/`.
+A static Astro site, deployed on GitHub Pages; the figures are drawn on a canvas as characters by `src/figures/`. Pages: home, Research, Software, CV (PDF at /assets/files/Thomas_Sirchi_CV.pdf). There is no theme; everything is in `src/`.
 
 ## Capabilities and Constraints
-Software page lists four open-source tools (Rust, R, Python, Nextflow) with GitHub links. Keep every existing link, the CV PDF, and the copy as written unless a rule names it.
+Software page lists six open-source tools (Rust, R, Python, JavaScript, Nextflow) with GitHub links. Keep every existing link, the CV PDF, and the copy as written unless a rule names it.
 
 ## Brand Commitments
-Latent Geometry identity (slate and blue palette from the MrVI analysis, `assets/css/schemes/latent-geometry.css`), the Origin mark for favicons and link previews, and Nexus artwork. The portrait appears in the navigation only; the homepage leads with text.
+Serious, computational, ASCII. Dark only, on #0d1117. One typeface, JetBrains Mono, for the page and its figures. The page itself is monochrome; colour belongs to the figures (blue #5468b8 and #a9b8ff, copper #e87948, mint #56c2a3, violet #a58bf0, cream #e9dcc3). The figures (`src/figures/`) are computed live and drawn in characters: densities with a fitted trend on the home page (the pointer adds observations and the fit follows), a branching cell lineage on Research, parallel lanes on Software. CV and 404 have none. They are simulations, and the caption says so. The Origin mark for favicons, `public/og.png` for link previews; `assets/panorama.png` is an earlier still for LinkedIn and GitHub. No mascots, DNA helices, glowing brains, circuit boards or language logos. The photo itself appears in the navigation only; the homepage leads with text.
 
 ## Evidence on Hand
 Real: the existing text, the portrait, the Latent Geometry artwork, repo names/languages on the Software page. Absent, never to invent: figures from his data, publications, metrics, testimonials, logos. (Confirmed 2026-12-14: nothing new to show.)
@@ -30,4 +30,4 @@ Real: the existing text, the portrait, the Latent Geometry artwork, repo names/l
 ## Product Principles
 - Research first, set big and legible.
 - Show only what exists; absence is better than invention.
-- Use Blowfish's own layouts, shortcodes and overrides; do not fork the theme.
+- The first screen says who he is, where he works and how to reach him, before any of the art. ASCII is only for the figures: titles, labels and all other text are normal type. The look stays professional, and motion can always be paused.
