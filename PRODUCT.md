@@ -22,7 +22,7 @@ Static Astro site with ascii.rest, the same stack as the bixverse site, deployed
 Software page lists six open-source tools (Rust, R, Python, JavaScript, Nextflow) with GitHub links. Keep every existing link, the CV PDF, and the copy as written unless a rule names it.
 
 ## Brand Commitments
-Latent Geometry identity (dark only: slate and blue palette from the MrVI analysis, `src/styles/site.css`), the Origin mark for favicons and link previews, and one simple, single-colour ASCII animation on the homepage: a bioinformatics motif, now a turning DNA double helix with A-T and C-G base pairs. The photo itself appears in the navigation only; the homepage leads with text.
+Latent Geometry identity (dark only, on #0d1117: slate and blue palette from the MrVI analysis, `src/styles/site.css`), the Origin mark for favicons and link previews, and the panorama on the homepage, "from tissue to computation": tissue (periwinkle #8b9cf7), single cells (mint #56c2a3), statistics (off-white #e6edf3), machine learning (lavender #c49bfa) and Rust (copper #e87948), in JetBrains Mono characters and fine dots. Cells move between tissue and embedding when the pointer passes. `assets/panorama.png` is the still for LinkedIn and GitHub. No DNA helices, glowing brains, circuit boards or language logos. The photo itself appears in the navigation only; the homepage leads with text.
 
 ## Evidence on Hand
 Real: the existing text, the portrait, the Latent Geometry artwork, repo names/languages on the Software page. Absent, never to invent: figures from his data, publications, metrics, testimonials, logos. (Confirmed 2026-12-14: nothing new to show.)
@@ -30,4 +30,4 @@ Real: the existing text, the portrait, the Latent Geometry artwork, repo names/l
 ## Product Principles
 - Research first, set big and legible.
 - Show only what exists; absence is better than invention.
-- ASCII is only for that one simple animation: titles, labels and all other text are normal type. The look stays professional, and motion can always be paused.
+- ASCII is only for that panorama: titles, labels and all other text are normal type. The look stays professional, and motion can always be paused.

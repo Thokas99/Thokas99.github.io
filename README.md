@@ -20,7 +20,8 @@ npm run build   # tests, type check and build into dist/
 
 - `src/pages/` – the pages and their text
 - `src/layouts/Base.astro` – head, navigation and footer of every page
-- `src/ascii/` – the bioinformatics ASCII animation on the home page: a turning DNA double helix
+- `src/art/` – the panorama on the home page, from tissue to Rust code, in characters and dots
+- `assets/panorama.png` – the same artwork as a still banner for LinkedIn and GitHub
 - `src/scripts/` – plays the animation; the motion button
 - `src/styles/site.css` – Latent Geometry colours (dark only) and all styling
 - `public/` – favicons, web manifest, `sitemap.xml` (add new pages by hand), CV files, and JetBrains Mono (SIL OFL 1.1)

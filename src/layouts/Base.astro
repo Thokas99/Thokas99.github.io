@@ -11,7 +11,7 @@ interface Props {
   description: string;
   /** Link preview image; the Origin mark by default. */
   image?: string;
-  /** Show the pause button, on pages with an ASCII animation. */
+  /** Show the pause button, on pages with an animation. */
   hasMotion?: boolean;
   /** Keep the page out of search results. */
   isHidden?: boolean;
@@ -44,7 +44,7 @@ const schema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0e13" />
+    <meta name="theme-color" content="#0d1117" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={name} />
@@ -119,10 +119,10 @@ const schema = {
 
     <script>
       import { initControls } from "../scripts/controls.ts";
-      import { initArt } from "../scripts/art-player.ts";
+      import { initPanorama } from "../scripts/panorama-player.ts";
 
       initControls();
-      initArt();
+      initPanorama();
     </script>
   </body>
 </html>

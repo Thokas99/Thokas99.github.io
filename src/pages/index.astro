@@ -1,5 +1,5 @@
 ---
-import Art from "../components/Art.astro";
+import Panorama from "../components/Panorama.astro";
 import Base from "../layouts/Base.astro";
 
 const areas = [
@@ -26,21 +26,19 @@ const areas = [
   description="Computational biologist working on cancer genomics, single-cell and multi-omics data."
   hasMotion
 >
-  <div class="hero">
-    <div class="intro">
-      <h1>Thomas Sirchi</h1>
-      <p class="lead">
-        I use high-dimensional molecular data to study how tumour cells change state, interact with their
-        microenvironment and respond to treatment.
-      </p>
-      <p class="actions">
-        <a class="button primary" href="/research/">Read the research</a>
-        <a class="button" href="/software/">Software</a>
-        <a class="button" href="/cv/">CV</a>
-      </p>
-    </div>
-    <Art name="helix" />
+  <div class="intro">
+    <h1>Thomas Sirchi</h1>
+    <p class="lead">
+      I use high-dimensional molecular data to study how tumour cells change state, interact with their
+      microenvironment and respond to treatment.
+    </p>
+    <p class="actions">
+      <a class="button primary" href="/research/">Read the research</a>
+      <a class="button" href="/software/">Software</a>
+      <a class="button" href="/cv/">CV</a>
+    </p>
   </div>
+  <Panorama />
 
   <section class="about">
     <p class="summary">
