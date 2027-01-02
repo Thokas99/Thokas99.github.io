@@ -19,7 +19,7 @@ Research-first: the primary action is reading the research, then the software an
 Static Astro site with ascii.rest, the same stack as the bixverse site, deployed on GitHub Pages. Pages: home, Research, Software, CV (PDF at /assets/files/Thomas_Sirchi_CV.pdf). There is no theme; everything is in `src/`.
 
 ## Capabilities and Constraints
-Software page lists five open-source tools (Rust, R, Python, Nextflow) with GitHub links. Keep every existing link, the CV PDF, and the copy as written unless a rule names it.
+Software page lists six open-source tools (Rust, R, Python, JavaScript, Nextflow) with GitHub links. Keep every existing link, the CV PDF, and the copy as written unless a rule names it.
 
 ## Brand Commitments
 Latent Geometry identity (dark only: slate and blue palette from the MrVI analysis, `src/styles/site.css`), the Origin mark for favicons and link previews, and one simple, single-colour ASCII animation on the homepage: a bioinformatics motif, now a turning DNA double helix with A-T and C-G base pairs. The photo itself appears in the navigation only; the homepage leads with text.
