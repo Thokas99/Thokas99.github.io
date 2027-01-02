@@ -78,7 +78,7 @@ h2 { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.
 h2 a { text-decoration-color: var(--outline); }
 p { max-width: 42rem; }
 .theme, .lane, .entry { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 0.5rem 2rem; align-items: baseline; }
-.intro { display: grid; grid-template: "name photo" auto "text photo" 1fr / minmax(0, 1fr) 17rem; gap: 0 3rem; padding-block: 1.5rem 2rem; }
+.intro { display: grid; grid-template: "name photo" auto "text photo" 1fr / minmax(0, 1fr) 12rem; gap: 0 3rem; padding-block: 1.5rem 2rem; }
 .intro h1 { grid-area: name; font-size: clamp(min(2rem, 8.5vw), 6vw, 4rem); line-height: 1; }
 .intro > div { grid-area: text; }
 .portrait { grid-area: photo; width: 100%; height: auto; border-radius: 2px; }
@@ -160,7 +160,7 @@ footer a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
 @media (max-width: 64rem) {
   :root { --label: 12rem; }
-  .intro { grid-template-columns: minmax(0, 1fr) 12rem; column-gap: 2rem; }
+  .intro { grid-template-columns: minmax(0, 1fr) 10rem; column-gap: 2rem; }
   .js .figure { height: clamp(18rem, 100svh - 35rem, 28rem); }
   .projects tbody th { width: 20rem; }
   .projects thead th span { writing-mode: vertical-rl; }
@@ -173,7 +173,7 @@ footer a:hover { color: var(--ink); text-decoration-color: currentColor; }
   .actions { gap: 0.5rem; }
   .nav nav { gap: 1rem; }
   .brand span { display: none; }
-  .intro { grid-template: "name photo" auto "text text" auto / minmax(0, 1fr) 7.5rem; align-items: center; column-gap: 1rem; padding-top: 0.5rem; }
+  .intro { grid-template: "name photo" auto "text text" auto / minmax(0, 1fr) 6rem; align-items: center; column-gap: 1rem; padding-top: 0.5rem; }
   .intro .primary { flex: 1 0 100%; }
   .intro .button { flex-grow: 1; }
   .js .figure { height: 15rem; }
