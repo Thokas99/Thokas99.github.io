@@ -18,6 +18,8 @@ const DEGREE = 3;
 /** Seconds between two new observations. */
 const PAUSE = 0.18;
 const SPREAD = 0.05;
+/** How many observations the pointer may hold at once. */
+const DRAWN = 30;
 
 /** What the observations scatter around: a rise that levels off. */
 const truth = (x: number) => 0.05 + 0.86 / (1 + Math.exp(-7.5 * (x - 0.46))) - 0.1 * Math.max(0, x - 0.8);
@@ -52,20 +54,17 @@ export const createStatistics = (random: () => number = Math.random): Figure => 
   const places = Array.from({ length: OBSERVATIONS }, (_, index) => ((index * 37) % OBSERVATIONS) / OBSERVATIONS);
   const observations = places.map(observe);
   let trend = fit(observations);
-  let [time, since, next] = [0, 0, 0];
+  let [time, since, next, drawn] = [0, 0, 0, 0];
   let before: Pointer | undefined;
 
-  const add = (observation: Observation) => {
-    observations[next] = observation;
-    next = (next + 1) % OBSERVATIONS;
-  };
   return {
     update(seconds, pointer) {
       time += seconds;
       since += seconds;
-      if (pointer && pointer !== before) add([pointer[0], 1 - pointer[1]]);
+      if (pointer && pointer !== before) observations[drawn++ % DRAWN] = [pointer[0], 1 - pointer[1]];
       else if (since > PAUSE) {
-        add(observe(places[next]!));
+        observations[next] = observe(places[next]!);
+        next = (next + 1) % OBSERVATIONS;
         since = 0;
       }
       before = pointer;

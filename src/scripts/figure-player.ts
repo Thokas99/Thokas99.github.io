@@ -93,8 +93,8 @@ export async function initFigure(): Promise<void> {
   const watchDensity = () =>
     matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => (resize(), watchDensity()), { once: true });
   watchDensity();
-  new IntersectionObserver(([entry]) => {
-    isInSight = entry!.isIntersecting;
+  new IntersectionObserver((entries) => {
+    isInSight = entries.at(-1)!.isIntersecting;
     toggle();
   }).observe(canvas);
   new MutationObserver(toggle).observe(document.documentElement, { attributeFilter: ["data-motion"] });

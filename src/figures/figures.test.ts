@@ -46,3 +46,11 @@ test("the trend survives a pointer that only moves up and down", () => {
   for (let step = 0; step < 200; step++) figure.update(1 / 24, [0.5, (step % 10) / 10]);
   assert.ok(frame(figure).includes("#"));
 });
+
+test("the trend still crosses the plot under a pointer held in one spot", () => {
+  const figure = createStatistics();
+  for (let step = 0; step < 100; step++) figure.update(1 / 24, [0.07 + (step % 5) / 1000, 0.3 + (step % 7) / 140]);
+  const cells = frame(figure);
+  const crossed = Array.from({ length: columns }, (_, column) => Array.from({ length: rows }, (_, row) => cells[row * columns + column]));
+  assert.ok(crossed.filter((column) => column.includes("#")).length > columns / 2);
+});

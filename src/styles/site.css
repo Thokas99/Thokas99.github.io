@@ -118,9 +118,11 @@ footer a:hover { color: var(--ink); text-decoration-color: currentColor; }
   :root { --label: 12rem; }
   .intro { grid-template-columns: minmax(0, 1fr); }
   .intro .role { margin-top: 0.75rem; }
+  .js .figure { height: clamp(18rem, 100svh - 30.5rem, 28rem); }
 }
 @media (max-width: 48rem) {
   .nav { gap: 0.5rem; }
+  .actions { gap: 0.5rem; }
   .nav nav { gap: 1rem; }
   .brand span { display: none; }
   .intro { padding-top: 1rem; }
