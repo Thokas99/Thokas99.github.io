@@ -1,7 +1,8 @@
 /** Draws the panorama across the window, and plays it while it is on screen and motion is on. */
 import { createPanorama, WIDTH } from "../art/panorama.ts";
 
-const FRAME = 1000 / 24;
+/** Milliseconds per frame; fewer frames on phones, to spare the battery. */
+const FRAME = 1000 / (matchMedia("(max-width: 48rem)").matches ? 15 : 24);
 
 export async function initPanorama(): Promise<void> {
   const canvas = document.querySelector<HTMLCanvasElement>("[data-panorama]");
@@ -9,6 +10,8 @@ export async function initPanorama(): Promise<void> {
   if (!canvas || !context) return;
   const { dataset } = document.documentElement;
   await document.fonts.load('10px "JetBrains Mono"').catch(() => {});
+  // building takes a moment on slow phones: let waiting taps through first
+  await new Promise((done) => setTimeout(done));
   const panorama = createPanorama();
   const background = document.createElement("canvas");
   let pointer: [number, number] | undefined;
@@ -26,6 +29,7 @@ export async function initPanorama(): Promise<void> {
     panorama.drawMoving(context, scaleX, scaleY, time, offset, offset + inSight);
   };
   const resize = () => {
+    if (!canvas.clientWidth || !canvas.clientHeight) return; // hidden, as in print
     const density = Math.min(2, devicePixelRatio);
     canvas.width = Math.round(canvas.clientWidth * density);
     canvas.height = Math.round(canvas.clientHeight * density);
@@ -55,6 +59,10 @@ export async function initPanorama(): Promise<void> {
   });
   canvas.addEventListener("pointerleave", () => (pointer = undefined));
   new ResizeObserver(resize).observe(canvas);
+  // moving to a sharper screen changes no sizes, so the observer misses it
+  const watchDensity = () =>
+    matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => (resize(), watchDensity()), { once: true });
+  watchDensity();
   new IntersectionObserver(([entry]) => {
     isVisible = entry!.isIntersecting;
     toggle();

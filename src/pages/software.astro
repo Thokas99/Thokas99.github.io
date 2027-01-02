@@ -1,5 +1,4 @@
 ---
-import artwork from "../../assets/latent-geometry/artwork/topology-banner.webp";
 import Tool from "../components/Tool.astro";
 import Base from "../layouts/Base.astro";
 ---
@@ -7,7 +6,6 @@ import Base from "../layouts/Base.astro";
 <Base
   heading="Software"
   description="Open-source tools I build or contribute to for biological data analysis."
-  image={artwork.src}
 >
   <div class="page">
     <h1>Software</h1>
@@ -16,17 +14,18 @@ import Base from "../layouts/Base.astro";
     <section>
       <h2 id="authored">Authored</h2>
       <ul class="tool-list">
-        <Tool name="Scindere" url="https://github.com/Thokas99/scindere" tags={["Rust", "single-cell"]}>
+        <Tool name="Scindere" url="https://github.com/Thokas99/scindere" docs="https://thokas99.github.io/scindere/" tags={["Rust", "single-cell"]}>
           Resource-aware splicing quantification for single-cell data: counts spliced, unspliced and ambiguous
           molecules for RNA velocity analysis.
         </Tool>
-        <Tool name="ComBat-refQL" url="https://github.com/Thokas99/ComBat-refQL" tags={["R", "bulk RNA-seq"]}>
+        <Tool name="ComBat-refQL" url="https://github.com/Thokas99/ComBat-refQL" docs="https://thokas99.github.io/ComBat-refQL/" tags={["R", "bulk RNA-seq"]}>
           Reference-batch correction for bulk RNA-seq counts, using quasi-likelihood models and empirical-Bayes
           moderation.
         </Tool>
         <Tool
           name="simple-nextflow-salmon"
           url="https://github.com/Thokas99/simple-nextflow-salmon"
+          docs="https://thokas99.github.io/simple-nextflow-salmon/"
           tags={["Nextflow", "RNA-seq"]}
         >
           A plug-and-play Nextflow pipeline for paired-end RNA-seq quantification with Salmon, tximport, FastQC and
@@ -46,7 +45,7 @@ import Base from "../layouts/Base.astro";
           <a href="https://github.com/bixverse">Rust-accelerated tools</a> for computational biology. I contribute to{" "}
           <a href="https://github.com/bixverse/edge-rs">edge-rs</a>, Rust ports of edgeR, limma-voom and Nebula.
         </Tool>
-        <Tool name="scbix" url="https://github.com/bixverse/scbix" tags={["Python", "contributor"]}>
+        <Tool name="scbix" url="https://github.com/bixverse/scbix" docs="https://bixverse.github.io/scbix/" tags={["Python", "contributor"]}>
           AnnData APIs for key bixverse functions, bringing its Rust-accelerated methods to Python single-cell
           workflows.
         </Tool>

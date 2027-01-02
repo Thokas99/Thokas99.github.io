@@ -3,17 +3,24 @@ interface Props {
   name: string;
   url: string;
   label?: string;
+  /** The tool's documentation site. */
+  docs?: string;
   tags: string[];
 }
 
-const { name, url, label = "View on GitHub", tags } = Astro.props;
+const { name, url, label = "View on GitHub", docs, tags } = Astro.props;
+/** Tags that have a colour in the panorama. */
+const marks: Record<string, string> = { Rust: "rust", "single-cell": "cell" };
 ---
 
 <li class="tool">
   <h3>{name}</h3>
   <div>
     <p><slot /></p>
-    <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+    <ul class="tags">{tags.map((tag) => <li class={marks[tag]}>{tag}</li>)}</ul>
   </div>
-  <a href={url} aria-label={`${label}: ${name}`}>{label}</a>
+  <p class="tool-links">
+    <a href={url} aria-label={`${label}: ${name}`}>{label}</a>
+    {docs && <a href={docs} aria-label={`Documentation: ${name}`}>Documentation</a>}
+  </p>
 </li>

@@ -39,6 +39,18 @@ const TYPES = [
   { glyph: ":", x: 1.53, y: 0.5, along: 0.09, across: 0.035, tilt: -0.2, colour: SPATIAL },
 ] as const;
 
+const GLANDS = [
+  { x: 0.2, y: 0.3, width: 0.1, height: 0.14, tilt: 0.4 },
+  { x: 0.55, y: 0.5, width: 0.15, height: 0.09, tilt: -0.6 },
+  { x: 0.5, y: 0.1, width: 0.085, height: 0.065, tilt: 0.2 },
+  { x: 0.47, y: 0.85, width: 0.09, height: 0.08, tilt: 0.3 },
+];
+/** How far out of a gland's centre a place is, its edge at 1. */
+function inGland({ x: cx, y: cy, width, height, tilt }: (typeof GLANDS)[number], x: number, y: number): number {
+  const [dx, dy] = [x - cx, y - cy];
+  return Math.hypot((dx * Math.cos(tilt) + dy * Math.sin(tilt)) / width, (dy * Math.cos(tilt) - dx * Math.sin(tilt)) / height);
+}
+
 export interface Cell {
   glyph: string;
   colour: string;
@@ -61,18 +73,30 @@ function createCells(): Cell[] {
     return [x + u * Math.cos(tilt) - v * Math.sin(tilt), clamp(y + u * Math.sin(tilt) + v * Math.cos(tilt), 0.03, 0.97)];
   };
   // neighbourhoods: the nearest of a few centres, with wavy borders
-  const centres = [[0.1, 0.2, 2], [0.42, 0.34, 0], [0.16, 0.72, 0], [0.72, 0.16, 1], [0.55, 0.8, 3], [0.8, 0.56, 0], [0.36, 0.56, 1], [0.95, 0.88, 2]] as const;
+  const centres = [[0.1, 0.1, 2], [0.42, 0.3, 3], [0.72, 0.1, 1], [0.62, 0.84, 3], [0.84, 0.52, 2], [0.4, 0.62, 1], [0.95, 0.88, 1]] as const;
   const tissue: { at: [number, number]; type: number }[] = [];
-  for (let row = 0; row < 38; row++) {
-    for (let column = 0; column < 46; column++) {
-      const x = (column + (row % 2) / 2) * 0.0255 + pick.range(-0.004, 0.004);
-      const y = 0.015 + row * 0.0262 + pick.range(-0.004, 0.004);
-      const [wx, wy] = [x + 0.22 * (noise2(x * 4, y * 4, 3) - 0.5), y + 0.22 * (noise2(x * 4, y * 4, 4) - 0.5)];
+  // glands: rings of tumour cells round an empty middle
+  for (const { x: cx, y: cy, width, height, tilt } of GLANDS) {
+    for (const layer of [0.68, 0.98]) {
+      const count = Math.round((Math.PI * (width + height) * layer) / 0.0195);
+      for (let i = 0; i < count; i++) {
+        const angle = ((i + layer) / count) * 2 * Math.PI;
+        const [u, v] = [Math.cos(angle) * width * layer, Math.sin(angle) * height * layer];
+        tissue.push({ at: [cx + u * Math.cos(tilt) - v * Math.sin(tilt), cy + u * Math.sin(tilt) + v * Math.cos(tilt)], type: 0 });
+      }
+    }
+  }
+  for (let row = 0; row < 46; row++) {
+    for (let column = 0; column < 56; column++) {
+      const x = (column + (row % 2) / 2) * 0.0212 + pick.range(-0.003, 0.003);
+      const y = 0.012 + row * 0.0217 + pick.range(-0.003, 0.003);
+      const wave = noise2(x * 3, y * 3, 5) - 0.5;
+      const [wx, wy] = [x + 0.2 * (noise2(x * 4, y * 4, 3) - 0.5), y + 0.2 * (noise2(x * 4, y * 4, 4) - 0.5)];
       const near = centres.map(([cx, cy, type]) => ({ type, distance: Math.hypot(wx - cx, wy - cy) })).sort((a, b) => a.distance - b.distance);
-      const isBorder = near[1]!.distance - near[0]!.distance < 0.035;
-      const edge = smoothstep(0.62, 1.12, x + 0.5 * (noise2(x * 3, y * 3, 5) - 0.5));
-      const isVessel = noise2(x * 5, y * 5, 9) > 0.83;
-      if (pick() < edge || isVessel) continue;
+      const isBorder = near[1]!.distance - near[0]!.distance < 0.03;
+      // the section ends in a curve at the lower left, and falls apart into single cells on the right
+      const isOutside = Math.hypot(x + 0.06, y - 1.06) < 0.42 + 0.12 * wave;
+      if (isOutside || pick() < smoothstep(0.66, 1.12, x + 0.5 * wave) || GLANDS.some((gland) => inGland(gland, x, y) < 1.22)) continue;
       tissue.push({ at: [x, y], type: isBorder ? 4 : near[0]!.type });
     }
   }
@@ -153,7 +177,7 @@ function createContours(): Mark[] {
   return marks;
 }
 
-/** A trend with its confidence band through scattered points, above a negative binomial distribution. */
+/** A trend with its confidence band through scattered points, above a row of densities. */
 function createStatistics(): Mark[] {
   const pick = random(5);
   const marks: Mark[] = [];
@@ -170,14 +194,26 @@ function createStatistics(): Mark[] {
     const y = trend(x) + pick.normal(0, 0.05 + 0.03 * (x - 2));
     if (y > 0.03) marks.push({ x, y, mark: pick.pick("+×·+·"), colour: css(hue(x), pick.range(0.35, 0.85)) });
   }
-  // probabilities of 0, 1, 2, ... counts with mean 7 and size 2.5
-  const [mean, size] = [7, 2.5];
-  let probability = (size / (size + mean)) ** size;
-  for (let count = 0; count < 27; count++) {
-    const height = probability * 2.5;
-    const x = 2.1 + count * LETTER * 1.9;
-    for (let y = 0; y < height; y += ROW * 0.72) marks.push({ x, y: 0.95 - y, mark: y + ROW * 0.72 < height ? "#" : "=", colour: css(hue(x), 0.3 + (0.6 * y) / 0.28) });
-    probability *= ((count + size) / (count + 1)) * (mean / (size + mean));
+  // densities one behind the other, the nearer hiding the farther
+  const ridges = [[2.17, 0.06, 0.13], [2.3, 0.055, 0.3], [2.45, 0.06, 0.2], [2.54, 0.05, 0.29], [2.66, 0.05, 0.18], [2.76, 0.045, 0.11]] as const;
+  const ridge = (index: number, x: number) => {
+    const [centre, spread, height] = ridges[index]!;
+    const skewed = (x - centre) / (spread * (x > centre ? 1.6 : 1));
+    return 0.955 - index * 0.03 - height * Math.exp(-0.5 * skewed * skewed);
+  };
+  for (const index of ridges.keys()) {
+    const isHidden = (x: number, y: number) => Array.from({ length: index }, (_, nearer) => ridge(nearer, x)).some((top) => y > top);
+    const [from, to] = [1.98 + index * 0.05, 2.86];
+    for (let x = from; x < to; x += 0.0045) {
+      const top = ridge(index, x);
+      const fade = smoothstep(from, from + 0.12, x) * (1 - smoothstep(to - 0.15, to, x));
+      if (!isHidden(x, top)) marks.push({ x, y: top, mark: 0.0034, colour: css(hue(x), 0.9 * fade) });
+      const bottom = 0.955 - index * 0.03;
+      for (let i = 0; i < (bottom - top) * 42; i++) {
+        const y = pick.range(top, bottom);
+        if (!isHidden(x, y)) marks.push({ x, y, mark: 0.0021, colour: css(hue(x), (0.55 - 0.3 * ((y - top) / (bottom - top))) * fade) });
+      }
+    }
   }
   return marks;
 }
@@ -188,7 +224,7 @@ function createGraph() {
   const nodes: { x: number; y: number; isHub: boolean }[] = [];
   for (let tries = 0; tries < 6000 && nodes.length < 92; tries++) {
     const [x, y] = [pick.range(2.56, 3.34), pick.range(0.05, 0.95)];
-    const isInside = noise2(x * 2.2, y * 2.2, 8) > 0.3 && !(x < 2.84 && y < 0.5 && y > 0.1);
+    const isInside = noise2(x * 2.2, y * 2.2, 8) > 0.3 && !(x < 2.86 && y > 0.1);
     if (isInside && nodes.every((node) => Math.hypot(node.x - x, node.y - y) > 0.062)) nodes.push({ x, y, isHub: pick.chance(0.14) });
   }
   const edges = new Set<string>();
@@ -219,6 +255,8 @@ const CODE_ROW = 18;
 const CODE_X = 3.42;
 /** The code, with a clear row and two clear columns round it. */
 const isCode = (x: number, y: number) => x > CODE_X - LETTER * 2 && y > (CODE_ROW - 1) * ROW && y < (CODE_ROW + CODE.length + 1) * ROW;
+/** Where the lanes run, below the code. */
+const isLane = (x: number, y: number) => x > 3.3 && y > 32 * ROW && y < 45 * ROW;
 
 /** Sparse counts, zeros as dots, that fade in from the graph, with the code that reads them. */
 function createMatrix(nodes: { x: number; y: number }[]): Mark[] {
@@ -230,7 +268,7 @@ function createMatrix(nodes: { x: number; y: number }[]): Mark[] {
     for (let column = 0; column < 74; column++) {
       const x = 3.06 + column * LETTER;
       const shown = smoothstep(3.08, 3.55, x + 0.35 * (noise2(x * 3, y * 4, 12) - 0.5));
-      if (column % 2 || pick() > shown || isCode(x, y)) continue;
+      if (column % 2 || pick() > shown || isCode(x, y) || isLane(x, y)) continue;
       if (nodes.some((node) => Math.hypot(node.x - x, node.y - y) < 0.024)) continue;
       const isBlock = noise2(x * 5, y * 7, 14) > 0.56;
       const count = pick.chance(isBlock ? 0.75 : 0.1) ? String(pick.int(1, isBlock ? 9 : 3)) : "·";
@@ -242,6 +280,24 @@ function createMatrix(nodes: { x: number; y: number }[]): Mark[] {
   }
   return marks;
 }
+
+/** Data that breaks up into squares and runs on as parallel streams. */
+const LANES = [33, 35, 36, 38, 40, 41, 43];
+function createLanes(): Mark[] {
+  const pick = random(7);
+  return LANES.flatMap((row, index) => {
+    const colour = index % 3 === 1 ? STATISTICS : RUST;
+    const start = 3.5 + 0.3 * noise2(index * 1.7, 3, 4);
+    const marks: Mark[] = [];
+    for (let x = 3.24; x < WIDTH; x += SQUARE) {
+      const shown = smoothstep(3.24, start, x);
+      const y = (row + 0.5) * ROW + (x < start ? pick.int(-1, 1) * ROW * 0.5 * (1 - shown) : 0);
+      if (x >= start || pick() < shown * 0.6) marks.push({ x, y, mark: SQUARE * 0.8, colour: css(colour, index % 3 === 1 ? 0.75 : 0.9) });
+    }
+    return marks;
+  });
+}
+const SQUARE = ROW * 0.62;
 
 /** Streams that run through everything: loose on the left, straight rows on the right. */
 function stream(index: number, x: number, time: number): number {
@@ -257,7 +313,7 @@ const AWAY_SECONDS = 2.5;
 export function createPanorama() {
   const cells = createCells();
   const graph = createGraph();
-  const still = [...createContours(), ...createStatistics(), ...createMatrix(graph.nodes)];
+  const still = [...createContours(), ...createStatistics(), ...createMatrix(graph.nodes), ...createLanes()];
 
   /** Sends the cells under the pointer to their other place, and brings the earlier ones back. */
   const update = (time: number, seconds: number, pointer?: readonly [number, number]) => {
@@ -313,7 +369,7 @@ export function createPanorama() {
           const isPacket = (x * 0.9 - time * 0.1 + index * 0.377) % 1;
           if (((isPacket + 1) % 1 < 0.05) !== isBright) continue;
           const y = stream(index, x, time);
-          if (!isCode(x, y)) context.fillRect(x * scaleX, y * scaleY, size, size);
+          if (!isCode(x, y) && !isLane(x, y)) context.fillRect(x * scaleX, y * scaleY, size, size);
         }
       }
     }

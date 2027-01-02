@@ -13,4 +13,8 @@ export function initControls(): void {
     }
     show();
   });
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", ({ matches }) => {
+    dataset.motion = matches ? "paused" : "playing";
+    show();
+  });
 }

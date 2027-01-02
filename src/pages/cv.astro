@@ -1,19 +1,19 @@
 ---
-import artwork from "../../assets/latent-geometry/artwork/nexus-banner.webp";
 import Entry from "../components/Entry.astro";
 import Base from "../layouts/Base.astro";
 ---
 
-<Base heading="Curriculum Vitae" description="Experience, education and skills." image={artwork.src}>
+<Base heading="Curriculum Vitae" description="Thomas Sirchi's experience, education and skills in computational biology.">
   <div class="page">
     <h1>Curriculum Vitae</h1>
+    <p class="print-only">Thomas Sirchi · thomasirchi@gmail.com · orcid.org/0009-0002-7573-8766</p>
     <p class="lead">
       Computational biologist with a background in computational oncology, single-cell analysis, transcriptomics,
       statistics and machine learning.
     </p>
     <p class="actions">
       <a class="button primary" href="/assets/files/Thomas_Sirchi_CV.pdf">Download CV (PDF)</a>
-      <a class="button" href="/assets/files/Thomas_Sirchi_CV.md">Plain text</a>
+      <a class="button" href="/assets/files/Thomas_Sirchi_CV.md">Markdown</a>
     </p>
 
     <section>
@@ -28,6 +28,7 @@ import Base from "../layouts/Base.astro";
             Doctoral scholarship at ULB, supervised by Dr. Panagiotis Karras. Project:{" "}
             <em>Uncovering immune cell dynamics upon immune directed therapies in solid tumors</em>.
           </p>
+          <p><a href="https://cemlab-ulb-ijb.github.io/">Lab website</a></p>
         </Entry>
         <Entry
           when="2025–26"
@@ -87,21 +88,33 @@ import Base from "../layouts/Base.astro";
 
     <section>
       <h2 id="skills">Skills</h2>
-      <ul>
-        <li><strong>Programming:</strong> R, Python, Bash, Nextflow</li>
-        <li>
-          <strong>Data:</strong> single-cell and bulk RNA-seq, miRNA-seq, spatial transcriptomics, multi-omics
-          integration
+      <ul class="entries">
+        <li class="entry">
+          <h3>Programming</h3>
+          <div>R, Python, Bash, Nextflow</div>
         </li>
-        <li><strong>Methods:</strong> statistical modelling, machine learning, reproducible workflows</li>
+        <li class="entry">
+          <h3>Data</h3>
+          <div>Single-cell and bulk RNA-seq, miRNA-seq, spatial transcriptomics, multi-omics integration</div>
+        </li>
+        <li class="entry">
+          <h3>Methods</h3>
+          <div>Statistical modelling, machine learning, reproducible workflows</div>
+        </li>
       </ul>
     </section>
 
     <section>
       <h2 id="languages">Languages</h2>
-      <ul>
-        <li>Italian (native)</li>
-        <li>English (C1)</li>
+      <ul class="entries">
+        <li class="entry">
+          <h3>Italian</h3>
+          <div>Native</div>
+        </li>
+        <li class="entry">
+          <h3>English</h3>
+          <div>C1</div>
+        </li>
       </ul>
     </section>
   </div>
