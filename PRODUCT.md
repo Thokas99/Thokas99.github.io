@@ -10,7 +10,7 @@ web
 Collaborators and peers deciding whether to work with or cite Thomas; hiring and PhD/postdoc committees judging fit from research focus and CV; general and press visitors. Secondary: people who arrive from a GitHub tool page.
 
 ## Product Purpose
-Personal academic site of Thomas Sirchi, a computational biologist (cancer genomics, single-cell and multi-omics; lung cancer and haematological malignancies). Success: a visitor reads the research and understands what he studies and how.
+Personal academic site of Thomas Sirchi, a computational biologist (cancer genomics, single-cell and multi-omics; now melanoma, earlier lung cancer and haematological malignancies). Success: a visitor reads the research and understands what he studies and how.
 
 ## Positioning
 Research-first: the primary action is reading the research, then the software and the CV. Voice is plain, technical, reproducibility-minded.
