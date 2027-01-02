@@ -1,4 +1,5 @@
 ---
+import Portrait from "../components/Portrait.astro";
 import Base from "../layouts/Base.astro";
 
 const areas = [
@@ -21,36 +22,40 @@ const areas = [
 ---
 
 <Base
-  words={["Thomas", "Sirchi"]}
+  heading="Thomas Sirchi"
   description="Computational biologist working on cancer genomics, single-cell and multi-omics data."
-  scene="tumour"
+  hasMotion
 >
-  <div class="intro">
-    <p class="lead">
-      I use high-dimensional molecular data to study how tumour cells change state, interact with their
-      microenvironment and respond to treatment.
-    </p>
-    <p class="actions">
-      <a class="button primary" href="/research/">Read the research</a>
-      <a class="button" href="/software/">Software</a>
-      <a class="button" href="/cv/">CV</a>
-    </p>
+  <div class="hero">
+    <div class="intro">
+      <h1>Thomas Sirchi</h1>
+      <p class="lead">
+        I use high-dimensional molecular data to study how tumour cells change state, interact with their
+        microenvironment and respond to treatment.
+      </p>
+      <p class="actions">
+        <a class="button primary" href="/research/">Read the research</a>
+        <a class="button" href="/software/">Software</a>
+        <a class="button" href="/cv/">CV</a>
+      </p>
+    </div>
+    <Portrait />
   </div>
 
-  <section class="wide">
-    <p class="measure">
+  <section class="about">
+    <p class="summary">
       My work combines transcriptomics, single-cell biology, multi-omics integration, statistics and machine
       learning, mostly in lung cancer and haematological malignancies. I care about analyses that are reproducible
       and lead to results a biologist can act on.
     </p>
+    <p class="focus">Current focus: tumour heterogeneity, cell-state plasticity and metastatic progression.</p>
     <ul class="areas">
       {areas.map(({ title, href, text }) => (
         <li>
-          <h2 class="rule"><a href={href}>{title}</a></h2>
+          <h2><a href={href}>{title}</a></h2>
           <p>{text}</p>
         </li>
       ))}
     </ul>
-    <p class="focus">Current focus: tumour heterogeneity, cell-state plasticity and metastatic progression.</p>
   </section>
 </Base>

@@ -10,15 +10,14 @@ function store(key: string, value: string): void {
 }
 
 export function initControls(): void {
-  const motion = document.querySelector<HTMLButtonElement>("[data-motion-toggle]")!;
+  const motion = document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
   const theme = document.querySelector<HTMLButtonElement>("[data-theme-toggle]")!;
-  const showMotion = () => motion.setAttribute("aria-pressed", String(root.dataset.motion === "paused"));
+  const showMotion = () => motion?.setAttribute("aria-pressed", String(root.dataset.motion === "paused"));
   showMotion();
-  motion.addEventListener("click", () => {
+  motion?.addEventListener("click", () => {
     root.dataset.motion = root.dataset.motion === "paused" ? "playing" : "paused";
     store("motion", root.dataset.motion);
     showMotion();
-    document.dispatchEvent(new Event("motionchange"));
   });
   theme.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";

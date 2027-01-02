@@ -1,28 +1,25 @@
 ---
-/** The frame of every page: head, navigation, ASCII band, title and footer. */
+/** The frame of every page: head, navigation and footer. */
 import "../styles/site.css";
 import { Image } from "astro:assets";
 
-import type { LETTERS } from "../ascii/letters.ts";
 import portrait from "../assets/profile.jpg";
-import Cells from "../components/Cells.astro";
-import Title from "../components/Title.astro";
 
 interface Props {
-  /** The h1, word by word. */
-  words: (keyof typeof LETTERS)[];
+  /** The page's name; the site's is added to it. */
+  heading: string;
   description: string;
   /** Link preview image; the Origin mark by default. */
   image?: string;
-  scene?: "tumour" | "patrol";
+  /** Show the pause button, on pages with the ASCII portrait. */
+  hasMotion?: boolean;
   /** Keep the page out of search results. */
   isHidden?: boolean;
 }
 
-const { words, description, image = "/android-chrome-512x512.png", scene = "patrol", isHidden } = Astro.props;
+const { heading, description, image = "/android-chrome-512x512.png", hasMotion, isHidden } = Astro.props;
 const here = Astro.url.pathname;
 const name = "Thomas Sirchi";
-const heading = words.join(" ");
 const title = heading === name ? name : `${heading} · ${name}`;
 const canonical = new URL(here, Astro.site);
 const pages = [
@@ -65,7 +62,7 @@ const schema = {
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {hasMotion && <link rel="preload" href="/fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
     <!-- Before paint, to avoid a flash: dark unless the visitor picked light, still if they prefer reduced motion. -->
     <script is:inline>
@@ -96,12 +93,14 @@ const schema = {
         ))}
       </nav>
       <div class="tools">
-        <button type="button" aria-label="Pause motion" aria-pressed="false" data-motion-toggle>
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor">
-            <path class="i-pause" d="M6 4.5h3v11H6zM11 4.5h3v11h-3z"></path>
-            <path class="i-play" d="M7 4.5l8.5 5.5L7 15.5z"></path>
-          </svg>
-        </button>
+        {hasMotion && (
+          <button type="button" aria-label="Pause motion" aria-pressed="false" data-motion-toggle>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor">
+              <path class="i-pause" d="M6 4.5h3v11H6zM11 4.5h3v11h-3z"></path>
+              <path class="i-play" d="M7 4.5l8.5 5.5L7 15.5z"></path>
+            </svg>
+          </button>
+        )}
         <button type="button" aria-label="Switch between dark and light" data-theme-toggle>
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
             <circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
@@ -111,9 +110,7 @@ const schema = {
       </div>
     </header>
 
-    <Cells scene={scene} />
     <main id="main">
-      <Title words={words} />
       <slot />
     </main>
 
@@ -127,11 +124,11 @@ const schema = {
     </footer>
 
     <script>
-      import { initCells } from "../scripts/cells-player.ts";
       import { initControls } from "../scripts/controls.ts";
+      import { initHero } from "../scripts/hero-player.ts";
 
       initControls();
-      initCells();
+      initHero();
     </script>
   </body>
 </html>

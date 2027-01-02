@@ -4,23 +4,20 @@
   font-display: swap;
 }
 
-/* Latent Geometry: slate and blue carry the page, the biological accents only the ASCII cells. */
+/* Latent Geometry: slate and blue carry the page, the biological accents stay in the artwork. */
 :root {
   color-scheme: dark;
   --paper: #0b0e13;
   --ink: #f2f4f7;
   --soft: #b8bfc7;
   --line: #394a55;
+  --outline: #7b8690;
+  --portrait: #d5e6ef;
   --accent: #a8c6d7;
   --fill: #a8c6d7;
   --on-fill: #0b0e13;
   --hover: #141a21;
-  --matrix: #394a55;
-  --tumour: #b6867e;
-  --nucleus: #b8474e;
-  --tcell: #579cb5;
-  --core: #d5e6ef;
-  --debris: #ddb77e;
+  --sans: ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 [data-theme="light"] {
@@ -29,29 +26,25 @@
   --ink: #141a21;
   --soft: #48545e;
   --line: #b8bfc7;
+  --outline: #7b8690;
+  --portrait: #22394d;
   --accent: #365a79;
   --fill: #365a79;
   --on-fill: #f8f9fb;
   --hover: #e4e8ed;
-  --matrix: #b8bfc7;
-  --tumour: #a5695f;
-  --nucleus: #9b3339;
-  --tcell: #3e7f9a;
-  --core: #22394d;
-  --debris: #a8782f;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
 html { scroll-padding-top: 2rem; }
 body {
   margin: 0;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
-  font: 1rem/1.65 ui-sans-serif, system-ui, sans-serif;
+  font: 1rem/1.65 var(--sans);
   -webkit-text-size-adjust: 100%;
 }
 main { flex: 1; width: 100%; max-width: 72rem; margin-inline: auto; padding: 0 1.25rem 5rem; }
@@ -77,78 +70,46 @@ a:hover { text-decoration-thickness: 2px; }
 .tools button:hover { background: var(--hover); color: var(--ink); }
 [aria-pressed="false"] .i-play, [aria-pressed="true"] .i-pause { display: none; }
 
-/* ASCII scene: one <pre> per ink, stacked. ascii.rest draws at most 320 columns of 0.6em,
-   so the glyphs grow on wide screens to keep the band full width. */
-.cells {
-  display: grid;
-  justify-content: center;
+/* home hero: the portrait looks at the text, and its strands run on to the window's edge */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; padding-top: 1rem; }
+.portrait {
+  margin-right: calc(50% - 50vw);
+  width: calc(50vw - 1.25rem);
   overflow: clip;
   contain: layout paint;
-  font: max(8px, 100vw / 190) / 1.2 var(--mono);
-  font-variant-ligatures: none;
-  user-select: none;
-  -webkit-text-stroke: 0.04em currentColor;
+  color: var(--portrait);
+  mask-image: linear-gradient(90deg, #000 60%, transparent);
 }
-.cells pre { grid-area: 1 / 1; margin: 0; font: inherit; }
-.cells-tumour { height: 36em; }
-.cells-patrol { height: 10.8em; }
-.a-matrix { color: var(--matrix); }
-.a-tumour { color: var(--tumour); }
-.a-nucleus { color: var(--nucleus); }
-.a-tcell { color: var(--tcell); }
-.a-core { color: var(--core); }
-.a-debris { color: var(--debris); }
-
-/* page title in ASCII letters, as large as its longest word allows */
-.title { container-type: inline-size; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; margin: 2.5rem 0 0; }
-.title:has(+ .page) { justify-content: flex-start; max-width: 54rem; margin-inline: auto; }
-.title pre {
-  margin: 0;
-  color: var(--ink);
-  font: min(11px, 100cqw / (var(--columns) * 0.602)) / 1.15 var(--mono);
-  font-variant-ligatures: none;
-  -webkit-text-stroke: 0.04em currentColor;
-}
+.portrait pre { margin: 0; font: 5px/1 var(--mono); font-variant-ligatures: none; -webkit-text-stroke: 0.05em currentColor; user-select: none; }
 
 /* text */
-.intro { text-align: center; }
-.intro .lead { margin-inline: auto; }
-.intro .actions { justify-content: center; }
-.lead { max-width: 38rem; margin: 2rem 0 0; font-size: 1.25rem; line-height: 1.55; text-wrap: balance; }
+h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; overflow-wrap: break-word; }
+h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 3vw, 1.875rem); letter-spacing: -0.015em; }
+.intro h1 { font-size: clamp(2.75rem, 6vw, 4.5rem); }
+.lead { max-width: 38rem; margin: 1.5rem 0 0; font-size: 1.25rem; line-height: 1.55; text-wrap: balance; }
 .large { font-size: 1.25rem; line-height: 1.55; }
-.measure { max-width: 44rem; font-size: 1.125rem; }
-.wide { margin-top: 5rem; }
-.page { max-width: 54rem; margin-inline: auto; }
+.page { max-width: 54rem; margin-inline: auto; padding-top: 3rem; }
 .page > .lead { max-width: none; text-wrap: pretty; }
-.page section { margin-top: 3.5rem; }
+.page section { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .page section > ul:not([class]) { padding-left: 1.25rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 0; }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.5rem 1.25rem; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.5rem 1.25rem; border: 1px solid var(--outline); border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
 .button:hover { background: var(--hover); }
 .button.primary { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
 .button.primary:hover { filter: brightness(1.1); }
+.button:active, .tools button:active { transform: translateY(1px); }
 
-/* a heading whose line runs on in dashes, like a text file's */
-.rule { display: flex; gap: 0.75rem; margin: 0 0 1rem; overflow: clip; font-size: 1.5rem; }
-.rule::after {
-  content: "--------------------------------------------------------------------------------------------------------" / "";
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--line);
-  font-family: var(--mono);
-  font-weight: 400;
-  font-variant-ligatures: none;
-  white-space: nowrap;
-}
-.rule a { color: inherit; text-decoration: none; }
-.rule a:hover { text-decoration: underline; }
-
-/* home */
-.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin: 3rem 0; padding: 0; list-style: none; }
-.areas .rule { margin-bottom: 0.5rem; font-size: 1.25rem; }
-.areas p { margin: 0; color: var(--soft); }
+/* home: everything below the wave sits on the same three columns */
+.about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem 2.5rem; margin-top: 4rem; }
+.about p { margin: 0; }
+.summary { grid-column: span 2; font-size: 1.25rem; line-height: 1.6; }
 .focus { font-weight: 600; }
+.areas { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin: 0; padding: 0; list-style: none; }
+.areas li { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.areas h2 { margin-bottom: 0.5rem; font-size: 1.375rem; }
+.areas h2 a { color: inherit; text-decoration: none; }
+.areas h2 a:hover { text-decoration: underline; }
+.areas p { color: var(--soft); }
 
 /* software and CV rows */
 .tool-list, .entries { margin: 0; padding: 0; list-style: none; }
@@ -156,12 +117,11 @@ a:hover { text-decoration-thickness: 2px; }
 .tool h3, .entry h3 { margin: 0; font-size: 1.125rem; overflow-wrap: anywhere; }
 .tool p { margin: 0; }
 .tool > a { align-self: start; min-height: 44px; font-weight: 600; white-space: nowrap; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin: 0.5rem 0 0; padding: 0; list-style: none; color: var(--soft); font: 0.875rem/1.5 var(--mono); }
-.tags li::before { content: "[" / ""; }
-.tags li::after { content: "]" / ""; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; color: var(--soft); font-size: 0.875rem; }
+.tags li { padding: 0.1rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; }
 .entry { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.25rem 2rem; padding: 1rem 0; }
 .entry p { margin: 0.5rem 0 0; }
-.entry .when { margin: 0; color: var(--soft); font: 0.875rem/1.7 var(--mono); }
+.entry .when { margin: 0; color: var(--soft); font-variant-numeric: tabular-nums; }
 .entry .where { margin: 0; color: var(--soft); }
 .entry ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
 
@@ -170,19 +130,25 @@ footer nav { display: flex; gap: 1.5rem; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
 
 @media (max-width: 48rem) {
-  .cells { font-size: 6px; }
   .nav { gap: 0.5rem; padding-inline: 1rem; }
   .nav nav { gap: 1rem; }
   .brand span { display: none; }
-  .title { margin-top: 2rem; }
   .lead, .large { font-size: 1.125rem; }
   .intro .primary { flex: 1 0 100%; }
   .intro .button { flex-grow: 1; }
-  .wide { margin-top: 3.5rem; }
-  .areas { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; padding-top: 1.5rem; }
+  .portrait { width: calc(100vw - 1.25rem); margin-right: -1.25rem; }
+  .portrait pre { font-size: 4px; }
+  .page { padding-top: 1.5rem; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 3rem; }
+  .summary { grid-column: auto; font-size: 1.125rem; }
   .tool, .entry { grid-template-columns: minmax(0, 1fr); }
   .tool > a { display: inline-flex; align-items: center; justify-self: start; }
 }
+@media (max-width: 22.5rem) {
+  .nav { gap: 0.25rem; padding-inline: 0.5rem; }
+  .nav nav { gap: 0.375rem; }
+}
 @media print {
-  .cells, .nav, footer { display: none; }
+  .portrait, .nav, footer { display: none; }
 }

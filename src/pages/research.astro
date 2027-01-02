@@ -28,11 +28,12 @@ const themes = [
 ---
 
 <Base
-  words={["Research"]}
+  heading="Research"
   description="How cancer cells change state, and the methods needed to see it in high-dimensional data."
   image={artwork.src}
 >
   <div class="page">
+    <h1>Research</h1>
     <p class="lead">
       I study how cancer cells change state, interact with their microenvironment and become aggressive or
       metastatic, and I build the computational methods needed to see these processes in high-dimensional
@@ -40,7 +41,7 @@ const themes = [
     </p>
     {themes.map(({ id, title, text }) => (
       <section>
-        <h2 class="rule" id={id}>{title}</h2>
+        <h2 id={id}>{title}</h2>
         <p class="large">{text}</p>
       </section>
     ))}
