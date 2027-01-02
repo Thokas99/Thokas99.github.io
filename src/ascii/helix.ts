@@ -1,10 +1,9 @@
 /** A right-handed DNA double helix turning about its tilted axis. Decoration, not data. */
 import { hash, piece } from "ascii.rest/kit";
 
-import { COLUMNS, FPS, ROWS } from "./grid.ts";
+import { CELL, COLUMNS, FPS, ROWS } from "./grid.ts";
 
-// Lengths are in rows; a cell is 0.6 of a row wide. x runs right, y down and z towards the viewer.
-const CELL = 0.6;
+// x runs right, y down and z towards the viewer.
 const TILT = (-17 * Math.PI) / 180;
 const RADIUS = 17;
 const PITCH = 58;

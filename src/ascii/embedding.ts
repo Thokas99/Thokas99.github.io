@@ -1,7 +1,7 @@
 /** A single-cell UMAP: clusters of cells, joined by thin trajectories that a few cells travel. Decoration, not data. */
 import { phase, piece, random } from "ascii.rest/kit";
 
-import { COLUMNS, FPS, ROWS } from "./grid.ts";
+import { CELL, COLUMNS, FPS, ROWS } from "./grid.ts";
 
 type Point = readonly [x: number, y: number];
 /** Cells strewn along a curve: a thick, crowded one is part of a cluster, a thin one is a trajectory. */
@@ -13,8 +13,6 @@ interface Band {
   path: readonly [from: Point, bend: Point, to: Point];
 }
 
-// Lengths are in rows; a cell of the grid is 0.6 of a row wide.
-const CELL = 0.6;
 const ROUND = ".:oO0@";
 const CROSS = ".'+xX%";
 const FLAT = ".-~=#&";

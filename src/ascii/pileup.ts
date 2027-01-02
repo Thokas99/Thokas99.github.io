@@ -7,7 +7,7 @@ import { COLUMNS, FPS, ROWS } from "./grid.ts";
 const GENOME = COLUMNS * 2;
 /** One variant to a window. */
 const VARIANTS = [60, 180];
-/** The share of reads that carry it. */
+/** The chance that a read carries it. */
 const ALLELE = 0.7;
 const READ = 34;
 const BASES_PER_SECOND = 2;
@@ -34,15 +34,21 @@ for (let read = 0; read < 3000; read++) {
   if (!lane) continue;
   const isForward = rnd.chance(0.5);
   const hasVariant = rnd.chance(ALLELE);
+  // as in samtools, reads on the reverse strand are in lower case
+  const letter = (base: string) => (isForward ? base : base.toLowerCase());
   places.forEach((place, step) => {
     if (step === READ) lane[place] = " ";
     else if (step === (isForward ? READ - 1 : 0)) lane[place] = isForward ? ">" : "<";
-    else if (VARIANTS.includes(place) && hasVariant) lane[place] = "T";
-    else if (rnd.chance(0.008)) lane[place] = rnd.pick(BASES.replace(reference(place), ""));
+    else if (VARIANTS.includes(place) && hasVariant) lane[place] = letter("T");
+    else if (rnd.chance(0.008)) lane[place] = letter(rnd.pick(BASES.replace(reference(place), "")));
     else lane[place] = isForward ? "." : ",";
   });
 }
 const coverage = Array.from({ length: GENOME }, (_, place) => lanes.filter((lane) => (lane[place] ?? " ") !== " ").length);
+/** How many of the reads over each variant show a T. */
+const alternates = new Map(
+  VARIANTS.map((place) => [place, lanes.filter((lane) => lane[place]?.toUpperCase() === "T").length]),
+);
 const deepest = Math.max(...coverage);
 
 export const pileup = piece({ name: "pileup", cols: COLUMNS, rows: ROWS, fps: FPS }, (time, surface) => {
@@ -51,11 +57,12 @@ export const pileup = piece({ name: "pileup", cols: COLUMNS, rows: ROWS, fps: FP
     surface.set(column, 0, place % 10 ? "-" : "+");
     surface.set(column, REFERENCE_ROW, reference(place));
     const height = (coverage[place]! / deepest) * COVERAGE_HEIGHT;
+    const alternate = alternates.get(place);
     for (let step = 0; step < height; step++) {
       // bright along the top, fading down; a variant shows its two alleles instead
       const tone = Math.min(1, height - step) * (0.3 + (0.7 * step) / height);
       const shade = RAMP.charAt(Math.ceil(tone * RAMP.length) - 1);
-      const character = VARIANTS.includes(place) ? (step < height * ALLELE ? "T" : "C") : shade;
+      const character = alternate === undefined ? shade : step < (alternate / deepest) * COVERAGE_HEIGHT ? "T" : "C";
       surface.set(column, COVERAGE_BASE - step, character);
     }
     lanes.forEach((lane, index) => surface.set(column, READS_TOP + index, lane[place] ?? " "));

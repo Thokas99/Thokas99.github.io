@@ -1,10 +1,8 @@
 /** A gene regulatory network: hubs, the genes they regulate, and signals along the edges. Decoration, not data. */
 import { line, phase, piece } from "ascii.rest/kit";
 
-import { COLUMNS, FPS, ROWS } from "./grid.ts";
+import { CELL, COLUMNS, FPS, ROWS } from "./grid.ts";
 
-// Lengths are in rows; a cell is 0.6 of a row wide.
-const CELL = 0.6;
 const RAMP = ".:-=+*#%@";
 /** Every gene: where it sits, its size, and the genes it regulates, by their place in this list. */
 const GENES: readonly (readonly [x: number, y: number, radius: number, ...targets: number[]])[] = [
@@ -18,7 +16,7 @@ const GENES: readonly (readonly [x: number, y: number, radius: number, ...target
   [6, 27, 3],
   [11, 39, 2.2, 7],
   [37, 7, 1.8, 6],
-  [38, 29, 1.7],
+  [40, 25, 1.7],
   [66, 24, 2.6],
   [68, 38, 3],
   [68, 50, 2.1],
